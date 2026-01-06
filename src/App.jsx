@@ -1,14 +1,33 @@
-import { useState } from 'react'
-
+import Body from "./Layouts/Body";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Login from "./Components/Login";
+import Profile from "./Components/Profile";
+import Feed from "./Components/Feed";
+import AuthLayout from "./Layouts/AuthLayout";
+import { Provider } from "react-redux";
+import appStore from './utils/appStore';
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-      <h1>Hello World</h1>
+      <Provider store={ appStore }>
+        <BrowserRouter basename="/">
+          <Routes>
+            <Route element={<AuthLayout />}>
+              <Route path="/login" element={<Login />} />
+            </Route>
+          </Routes>
+          <Routes>
+            <Route element={<Body />}>
+              <Route path="/" element={ <Feed /> }/>
+              <Route path="/profile" element={<Profile />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </Provider>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

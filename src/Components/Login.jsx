@@ -1,0 +1,61 @@
+import React, { useState } from "react";
+import FetchAPI from "../Helpers/FetchAPI";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice";
+import { useNavigate } from "react-router-dom";
+import Loader from "./Loader";
+
+const Login = () => {
+
+  const [emailId, setEmailId] = useState("");
+  const [password, setPassword] = useState("");
+  const [loader, setLoader] = useState(false);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogin = async () => {
+    if(!emailId || !password) {
+      alert("Please fill Email ID and Password");
+    }
+    try{
+      setLoader(true);
+      const response = await FetchAPI("login", {emailId, password}, "POST");
+      setLoader(false);
+      dispatch(addUser(response.data));
+      navigate("/");
+    } catch(err) {
+      console.error(err);
+    }
+    
+  }
+
+  return (
+    <>
+    {loader && <Loader />}
+    <div className="flex h-screen justify-center items-center">
+      <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
+        <div className="card-body">
+          <div className="flex justify-center">
+            <h2 className="text-2xl font-bold">Login to DevTinder</h2>
+          </div>
+          <div>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">Email ID</legend>
+              <input type="text" className="input" placeholder="Type here" value={emailId} onChange={(e) => setEmailId(e.target.value)}/>
+            </fieldset>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">Password</legend>
+              <input type="password" className="input" placeholder="Type here" value={password} onChange={(e) => setPassword(e.target.value)}/>
+            </fieldset>
+          </div>
+          <div className="mt-6">
+            <button className="btn btn-primary btn-block" onClick={handleLogin} >Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </>
+  );
+};
+
+export default Login;

@@ -2,6 +2,7 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom';
 import FetchAPI from '../Helpers/FetchAPI';
+import { removeUser } from '../Utils/userSlice';
 
 const NavBar = () => {
 
@@ -12,10 +13,10 @@ const NavBar = () => {
   const handleLogout = async () => {
     try {
       const response = await FetchAPI("logout", {}, "POST");
+      dispatch(removeUser());
       navigate("/login");
     } catch(err) {
       console.log(err);
-      navigate("/login");
     }
   }
   

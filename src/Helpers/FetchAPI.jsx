@@ -17,9 +17,9 @@ export default async function FetchAPI(apiEndPoint, data, method) {
         const result = await fetch(url, options);
         const response = await result.json();
         if(result.status != 200)
-            throw new Error(response);
+            throw new Error(response.message);
         return response;
     } catch(err) {
-        throw new Error(err)
+        throw new Error(err.message)
     }
 }

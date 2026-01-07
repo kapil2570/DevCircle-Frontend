@@ -6,54 +6,80 @@ import { addUser } from "../Utils/userSlice";
 import Loader from "./Loader";
 
 const Login = () => {
-
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
   const [loader, setLoader] = useState(false);
+  const [errMessage, setErrorMessage] = useState("");
+  const [showErrMsg, setShowErrMsg] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleLogin = async () => {
-    if(!emailId || !password) {
+    if (!emailId || !password) {
       alert("Please fill Email ID and Password");
     }
-    try{
+    try {
       setLoader(true);
-      const response = await FetchAPI("login", {emailId, password}, "POST");
+      const response = await FetchAPI("login", { emailId, password }, "POST");
       setLoader(false);
       dispatch(addUser(response.data));
       navigate("/");
-    } catch(err) {
+    } catch (err) {
+      setLoader(false);
+      setShowErrMsg(true);
+      setErrorMessage(err.message);
       console.error(err);
     }
-    
-  }
+  };
 
   return (
     <div className="relative min-h-screen">
-    {loader && <Loader />}
-    <div className="flex h-screen justify-center items-center">
-      <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
-        <div className="card-body">
-          <div className="flex justify-center">
-            <h2 className="text-2xl font-bold">Login to DevTinder</h2>
-          </div>
-          <div>
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Email ID</legend>
-              <input type="text" className="input" placeholder="Type here" value={emailId} onChange={(e) => setEmailId(e.target.value)}/>
-            </fieldset>
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Password</legend>
-              <input type="password" className="input" placeholder="Type here" value={password} onChange={(e) => setPassword(e.target.value)}/>
-            </fieldset>
-          </div>
-          <div className="mt-6">
-            <button className="btn btn-primary btn-block" onClick={handleLogin} >Login</button>
+      {loader && <Loader />}
+      <div className="flex h-screen justify-center items-center">
+        <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
+          <div className="card-body">
+            <div className="flex justify-center">
+              <h2 className="text-2xl font-bold">Login to DevTinder</h2>
+            </div>
+            <div>
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Email ID</legend>
+                <input
+                  type="text"
+                  className="input"
+                  placeholder="Type here"
+                  value={emailId}
+                  onChange={(e) => {setEmailId(e.target.value); setShowErrMsg(false)}}
+                />
+              </fieldset>
+              <fieldset className="fieldset">
+                <legend className="fieldset-legend">Password</legend>
+                <input
+                  type="password"
+                  className="input"
+                  placeholder="Type here"
+                  value={password}
+                  onChange={(e) => {setPassword(e.target.value); setShowErrMsg(false)}}
+                />
+              </fieldset>
+            </div>
+            <div className="mt-6">
+              <button
+                className="btn btn-primary btn-block"
+                onClick={handleLogin}
+              >
+                Login
+              </button>
+            </div>
+            {showErrMsg && (
+              <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
+                {/* <span className="font-semibold">Error:</span> */}
+                <span>{errMessage}</span>
+              </div>
+            )}
           </div>
         </div>
       </div>
-    </div>
     </div>
   );
 };

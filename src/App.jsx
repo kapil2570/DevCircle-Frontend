@@ -5,7 +5,7 @@ import Profile from "./Components/Profile";
 import Feed from "./Components/Feed";
 import AuthLayout from "./Layouts/AuthLayout";
 import { Provider } from "react-redux";
-import appStore from './utils/appStore';
+import appStore from './Utils/appStore';
 
 function App() {
 

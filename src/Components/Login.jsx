@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import FetchAPI from "../Helpers/FetchAPI";
 import { useDispatch } from "react-redux";
-import { addUser } from "../utils/userSlice";
 import { useNavigate } from "react-router-dom";
+import { addUser } from "../Utils/userSlice";
 import Loader from "./Loader";
 
 const Login = () => {
@@ -30,7 +30,7 @@ const Login = () => {
   }
 
   return (
-    <>
+    <div className="relative min-h-screen">
     {loader && <Loader />}
     <div className="flex h-screen justify-center items-center">
       <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
@@ -54,7 +54,7 @@ const Login = () => {
         </div>
       </div>
     </div>
-    </>
+    </div>
   );
 };
 

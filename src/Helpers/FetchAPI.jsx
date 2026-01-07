@@ -1,26 +1,25 @@
 export default async function FetchAPI(apiEndPoint, data, method) {
 
-    const withBody = {
+    const options = {
         method: method || "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        credentials: 'include',     // To save cookies in browser even for this cross - origin request
-        body: JSON.stringify(data)  
+        credentials: 'include'
     }
 
-
-    const withoutBody = {
-        method: method,
-        headers: {
-            "Content-Type": "application/json"
-        },
-        credentials: 'include'     // To save cookies in browser even for this cross - origin request
+    if(method !== "GET") {
+        options.body = JSON.stringify(data);
     }
 
     const url = `http://localhost:3000/${apiEndPoint}`;
-    const options = method === "GET" ? withoutBody : withBody;
-    const result = await fetch(url, options);
-    const response = await result.json();
-    return response;
+    try {
+        const result = await fetch(url, options);
+        const response = await result.json();
+        if(result.status != 200)
+            throw new Error(response);
+        return response;
+    } catch(err) {
+        throw new Error(err)
+    }
 }

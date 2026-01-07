@@ -1,16 +1,40 @@
-import React from 'react'
-import NavBar from '../Components/NavBar'
-import { Outlet } from 'react-router-dom'
-import Footer from '../Components/Footer'
+import React, { useEffect } from "react";
+import NavBar from "../Components/NavBar";
+import { Outlet, useNavigate } from "react-router-dom";
+import Footer from "../Components/Footer";
+import FetchAPI from "../Helpers/FetchAPI";
+import { addUser } from "../Utils/userSlice";
+import { useDispatch, useSelector } from "react-redux";
 
 const Body = () => {
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const userData = useSelector((store) => store.user);
+
+  useEffect(() => {
+    if(!userData) {
+      fetchUser();
+    }
+  }, []);
+
+  const fetchUser = async () => {
+    try {
+      const response = await FetchAPI("profile/view", {}, "GET");
+      dispatch(addUser(response));
+    } catch (err) {
+      console.log(err);
+      navigate("/login");
+    }
+  };
+
   return (
     <div>
-        <NavBar />
-        <Outlet />
-        <Footer />
+      <NavBar />
+      <Outlet />
+      <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default Body
+export default Body;

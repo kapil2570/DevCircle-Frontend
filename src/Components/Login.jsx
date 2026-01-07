@@ -10,7 +10,6 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [loader, setLoader] = useState(false);
   const [errMessage, setErrorMessage] = useState("");
-  const [showErrMsg, setShowErrMsg] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -18,18 +17,16 @@ const Login = () => {
     if (!emailId || !password) {
       alert("Please fill Email ID and Password");
     }
+    setLoader(true);
     try {
-      setLoader(true);
       const response = await FetchAPI("login", { emailId, password }, "POST");
-      setLoader(false);
       dispatch(addUser(response.data));
       navigate("/");
     } catch (err) {
-      setLoader(false);
-      setShowErrMsg(true);
       setErrorMessage(err.message);
       console.error(err);
     }
+    setLoader(false);
   };
 
   return (
@@ -49,7 +46,7 @@ const Login = () => {
                   className="input"
                   placeholder="Type here"
                   value={emailId}
-                  onChange={(e) => {setEmailId(e.target.value); setShowErrMsg(false)}}
+                  onChange={(e) => {setEmailId(e.target.value); setErrorMessage("")}}
                 />
               </fieldset>
               <fieldset className="fieldset">
@@ -59,7 +56,7 @@ const Login = () => {
                   className="input"
                   placeholder="Type here"
                   value={password}
-                  onChange={(e) => {setPassword(e.target.value); setShowErrMsg(false)}}
+                  onChange={(e) => {setPassword(e.target.value); setErrorMessage("")}}
                 />
               </fieldset>
             </div>
@@ -71,7 +68,7 @@ const Login = () => {
                 Login
               </button>
             </div>
-            {showErrMsg && (
+            {errMessage && (
               <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
                 {/* <span className="font-semibold">Error:</span> */}
                 <span>{errMessage}</span>

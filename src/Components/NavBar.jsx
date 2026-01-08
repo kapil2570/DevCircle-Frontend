@@ -1,8 +1,8 @@
-import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom';
 import FetchAPI from '../Helpers/FetchAPI';
 import { removeUser } from '../Utils/userSlice';
+import { removeFeed } from '../Utils/feedSlice';
 
 const NavBar = () => {
 
@@ -14,6 +14,7 @@ const NavBar = () => {
     try {
       const response = await FetchAPI("logout", {}, "POST");
       dispatch(removeUser());
+      dispatch(removeFeed());
       navigate("/login");
     } catch(err) {
       console.log(err);

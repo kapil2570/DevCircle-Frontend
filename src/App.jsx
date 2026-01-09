@@ -6,6 +6,7 @@ import Feed from "./Components/Feed";
 import AuthLayout from "./Layouts/AuthLayout";
 import { Provider } from "react-redux";
 import appStore from './Utils/appStore';
+import ConnectionsandRequets from "./Components/ConnectionsAndRequests";
 
 function App() {
 
@@ -22,6 +23,7 @@ function App() {
             <Route element={<Body />}>
               <Route path="/" element={ <Feed /> }/>
               <Route path="/profile" element={<Profile />} />
+              <Route path="/connections" element={<ConnectionsandRequets />} />
             </Route>
           </Routes>
         </BrowserRouter>

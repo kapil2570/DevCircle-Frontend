@@ -15,31 +15,32 @@ const Profile = () => {
   const [isUpdated, setIsUpdated] = useState(false);
 
   const handlePhotoUpload = async (e) => {
-
     const file = e.target.files[0];
-    if(!file) return;
+    if (!file) return;
     setLoader(true);
     try {
       const formData = new FormData();
       formData.append("photo", file);
-      const response = await fetch("http://localhost:3000/profile/upload-photo", {
-        method: "PATCH",
-        credentials: 'include',
-        body: formData
-      });
-      const result = await response.json();     
+      const response = await fetch(
+        "http://localhost:3000/profile/upload-photo",
+        {
+          method: "PATCH",
+          credentials: "include",
+          body: formData,
+        }
+      );
+      const result = await response.json();
       setProfileData((prev) => ({
         ...prev,
-        photoUrl: result.photoUrl
-      }))
+        photoUrl: result.photoUrl,
+      }));
       // dispatch(addUser(result.data));
-    } catch(err) {
+    } catch (err) {
       setErrorMessage(err.message);
     }
 
     setLoader(false);
-    
-  }
+  };
 
   const handleUpdate = async () => {
     setLoader(true);
@@ -52,6 +53,8 @@ const Profile = () => {
         about: profileData?.about,
         photoUrl: profileData?.photoUrl,
         skills: profileData?.skills,
+        experience: profileData?.experience,
+        careerGoals: profileData?.careerGoals
       };
       const response = await FetchAPI("profile/edit", payLoad, "PATCH");
       dispatch(addUser(response.data));
@@ -229,15 +232,39 @@ const Profile = () => {
                 />
               </fieldset>
             </div>
-            <div>
+            <div className="">
               <fieldset className="fieldset">
                 <legend className="fieldset-legend">About</legend>
-                <input
+                <textarea
                   type="text"
-                  className="input"
+                  className="textarea h-24 resize-none"
                   placeholder="Type here"
                   value={profileData?.about}
                   id="about"
+                  onChange={handleChange}
+                />
+              </fieldset>
+            </div>
+            <div className="flex justify-between">
+              <fieldset className="fieldset w-50">
+                <legend className="fieldset-legend">Experience</legend>
+                <textarea
+                  type="text"
+                  className="textarea h-24 resize-none"
+                  placeholder="Type here"
+                  value={profileData?.experience}
+                  id="experience"
+                  onChange={handleChange}
+                />
+              </fieldset>
+              <fieldset className="fieldset w-50">
+                <legend className="fieldset-legend">Career Goals</legend>
+                <textarea
+                  type="text"
+                  className="textarea h-24 resize-none"
+                  placeholder="Type here"
+                  value={profileData?.careerGoals}
+                  id="careerGoals"
                   onChange={handleChange}
                 />
               </fieldset>
@@ -274,23 +301,16 @@ const Profile = () => {
                   );
                 })}
             </div>
-
-            
           </div>
           <div className="mt-6">
-  <button
-    onClick={handleUpdate}
-    className={`btn btn-block transition-all duration-300
-      ${
-        isUpdated
-          ? "btn-success scale-101"
-          : "btn-primary"
-      }`}
-  >
-    {isUpdated ? "Updated ✓" : "Update"}
-  </button>
-</div>
-
+            <button
+              onClick={handleUpdate}
+              className={`btn btn-block transition-all duration-300
+      ${isUpdated ? "btn-success scale-101" : "btn-primary"}`}
+            >
+              {isUpdated ? "Updated ✓" : "Update"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

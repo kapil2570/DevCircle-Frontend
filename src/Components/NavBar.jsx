@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import FetchAPI from '../Helpers/FetchAPI';
 import { removeUser } from '../Utils/userSlice';
 import { removeFeed } from '../Utils/feedSlice';
+import { removeConnections } from '../Utils/connectionsSlice';
+import { removeConnectionRequest } from '../Utils/connectionRequestsSlice';
 
 const NavBar = () => {
 
@@ -15,6 +17,8 @@ const NavBar = () => {
       const response = await FetchAPI("logout", {}, "POST");
       dispatch(removeUser());
       dispatch(removeFeed());
+      dispatch(removeConnections());
+      dispatch(removeConnectionRequest());
       navigate("/login");
     } catch(err) {
       console.log(err);
@@ -52,7 +56,7 @@ const NavBar = () => {
                 </Link>
               </li>
               <li>
-                <a>Settings</a>
+                <Link to="/connections">Connections</Link>
               </li>
               <li>
                 <a onClick={handleLogout} >Logout</a>

@@ -1,27 +1,154 @@
-import React from "react";
+import React, { useState } from "react";
+import FetchAPI from "../Helpers/FetchAPI";
 
-const FeedCards = ({ user }) => {
+const FeedCards = ({
+  user,
+  currCardIndex,
+  setCurrCardIndex,
+  feed,
+  getFeed,
+  setLoader,
+}) => {
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  const handleIndex = async () => {
+    if (currCardIndex === feed.length - 1) {
+        await getFeed();
+        setCurrCardIndex(0);
+      } else {
+        setCurrCardIndex((prev) => prev + 1);
+      }
+  }
+
+  const handleIgnore = async () => {
+    setLoader(true);
+    try {
+      const response = await FetchAPI(
+        `request/send/ignored/${user?._id}`,
+        {},
+        "POST"
+      );
+      await handleIndex();
+    } catch (err) {
+      console.log(err.message);
+    }
+    setLoader(false);
+  };
+
+  const handleShowInterest = async () => {
+    setLoader(true);
+    try {
+      const response = await FetchAPI(
+        `request/send/interested/${user?._id}`,
+        {},
+        "POST"
+      );
+      await handleIndex();
+    } catch (err) {
+      console.log(err.message);
+    }
+    setLoader(false);
+  };
+
   return (
-    <div className="carousel-item">
-      <div className="card bg-base-100 w-96 shadow-sm">
-        <figure>
-          <img
-            className="h-70"
-            src={user.photoUrl}
-            alt="Shoes"
-          />
-        </figure>
-        <div className="card-body">
-          <h2 className="card-title">{user.firstName + " " + user.lastName}</h2>
-          {user.age && user.gender && <p>{user.age + ", " + user.gender.charAt(0).toUpperCase() + user.gender.slice(1)}</p>}
-          <p>{user.about}</p>
-          <div className="card-actions justify-between">
-            <button className="btn btn-warning">Ignore</button>
-            <button className="btn btn-primary">Interested</button>
+    // <div className="">
+    <div className="relative w-100 h-130 perspective">
+      <div
+        className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
+          isFlipped ? "rotate-y-180" : ""
+        }`}
+      >
+        {/* FRONT SIDE */}
+        <div className="absolute inset-0 backface-hidden">
+          <div className="card bg-base-100 h-full shadow-md">
+            <figure>
+              <img
+                src={user?.photoUrl}
+                alt="profile"
+                className="h-72 w-full object-cover"
+              />
+            </figure>
+
+            <div className="card-body">
+              <h2 className="card-title">
+                {user?.firstName} {user?.lastName}
+              </h2>
+
+              {user.age && user.gender && (
+                <p className="text-sm text-base-content/70">
+                  {user?.age},{" "}
+                  {user?.gender.charAt(0).toUpperCase() + user?.gender.slice(1)}
+                </p>
+              )}
+
+              <p className="line-clamp-2">{user?.about}</p>
+
+              <button
+                onClick={() => setIsFlipped(true)}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-base-200 py-2 text-sm font-medium text-base-content/70 hover:bg-base-300 transition"
+              >
+                👁 View More
+              </button>
+
+              <div className="card-actions justify-between mt-auto">
+                <button className="btn btn-warning" onClick={handleIgnore}>
+                  Ignore
+                </button>
+                <button
+                  className="btn btn-primary"
+                  onClick={handleShowInterest}
+                >
+                  Interested
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* BACK SIDE */}
+        <div className="absolute inset-0 backface-hidden rotate-y-180">
+          <div className="card bg-base-100 h-full shadow-md">
+            <div className="card-body">
+              <h3 className="text-lg font-semibold">Skills</h3>
+              <div className="flex flex-wrap gap-2">
+                {user?.skills?.length > 0 ? (
+                  user?.skills.map((skill) => (
+                    <span key={skill} className="badge badge-outline">
+                      {skill}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-sm text-base-content/60">
+                    No skills listed
+                  </span>
+                )}
+              </div>
+
+              <h3 className="text-lg font-semibold mt-4">Experience</h3>
+              <p className="text-sm text-base-content/70 max-h-24 overflow-y-auto pr-1">
+                {user?.experience || "Not provided"}
+              </p>
+
+              <h3 className="text-lg font-semibold mt-4">Career Goals</h3>
+              <p className="text-sm text-base-content/70 max-h-24 overflow-y-auto pr-1">
+                {user?.careerGoals || "Not provided"}
+              </p>
+
+              <div className="mt-auto flex justify-between">
+                <button
+                  className="btn btn-ghost"
+                  onClick={() => setIsFlipped(false)}
+                >
+                  ← Back
+                </button>
+                <button className="btn btn-primary">Interested</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+    // </div>
   );
 };
 

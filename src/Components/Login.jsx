@@ -68,6 +68,15 @@ const Login = () => {
                 Login
               </button>
             </div>
+            <div className="mt-4 text-center text-sm text-base-content/70">
+  Don't have an account?{" "}
+  <span
+    className="cursor-pointer font-semibold text-primary hover:underline"
+    onClick={() => navigate("/signup")}
+  >
+    Register
+  </span>
+</div>
             {errMessage && (
               <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
                 {/* <span className="font-semibold">Error:</span> */}

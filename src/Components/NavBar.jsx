@@ -30,7 +30,7 @@ const NavBar = () => {
         <div className="flex-1">
           <Link to="/" className="btn btn-ghost text-xl">🧑‍💻 DevTinder</Link>
         </div>
-        <div className="flex gap-2 items-center">
+        <div className="flex items-center">
           <p>Welcome, {user?.firstName}</p>
           <div className="dropdown dropdown-end mx-5">
             <div

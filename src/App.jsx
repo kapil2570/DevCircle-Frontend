@@ -7,6 +7,7 @@ import AuthLayout from "./Layouts/AuthLayout";
 import { Provider } from "react-redux";
 import appStore from './Utils/appStore';
 import ConnectionsandRequets from "./Components/ConnectionsAndRequests";
+import SignUp from "./Components/SignUp";
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
           <Routes>
             <Route element={<AuthLayout />}>
               <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<SignUp />} />
             </Route>
           </Routes>
           <Routes>

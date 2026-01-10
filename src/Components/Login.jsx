@@ -46,7 +46,10 @@ const Login = () => {
                   className="input"
                   placeholder="Type here"
                   value={emailId}
-                  onChange={(e) => {setEmailId(e.target.value); setErrorMessage("")}}
+                  onChange={(e) => {
+                    setEmailId(e.target.value);
+                    setErrorMessage("");
+                  }}
                 />
               </fieldset>
               <fieldset className="fieldset">
@@ -56,7 +59,10 @@ const Login = () => {
                   className="input"
                   placeholder="Type here"
                   value={password}
-                  onChange={(e) => {setPassword(e.target.value); setErrorMessage("")}}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setErrorMessage("");
+                  }}
                 />
               </fieldset>
             </div>
@@ -69,14 +75,14 @@ const Login = () => {
               </button>
             </div>
             <div className="mt-4 text-center text-sm text-base-content/70">
-  Don't have an account?{" "}
-  <span
-    className="cursor-pointer font-semibold text-primary hover:underline"
-    onClick={() => navigate("/signup")}
-  >
-    Register
-  </span>
-</div>
+              Don't have an account?{" "}
+              <span
+                className="cursor-pointer font-semibold text-primary hover:underline"
+                onClick={() => navigate("/signup")}
+              >
+                Register
+              </span>
+            </div>
             {errMessage && (
               <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
                 {/* <span className="font-semibold">Error:</span> */}

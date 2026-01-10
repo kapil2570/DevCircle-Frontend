@@ -4,10 +4,12 @@ import { useDispatch, useSelector } from "react-redux";
 import FetchAPI from "../Helpers/FetchAPI";
 import { addUser } from "../Utils/userSlice";
 import Loader from "./Loader";
+import { useNavigate } from "react-router-dom";
 
 const Profile = () => {
   const user = useSelector((store) => store.user);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [newSkill, setNewSkill] = useState("");
   const [profileData, setProfileData] = useState({});
   const [errMessage, setErrorMessage] = useState("");
@@ -112,7 +114,7 @@ const Profile = () => {
       {loader && <Loader />}
       <div className="flex mt-3 justify-center items-center">
         <div className="card w-[30%] bg-base-100 shadow-sm border-2 border-amber-200">
-          <div className="card-body h-[73vh] overflow-auto">
+          <div className="card-body h-[73vh] overflow-auto pr-2 custom-scroll">
             <div className="flex justify-center">
               <h2 className="text-2xl font-bold">Your Profile</h2>
             </div>
@@ -206,6 +208,12 @@ const Profile = () => {
                   // id="password"
                   // onChange={handleChange}
                 />
+                <span
+                className="cursor-pointer font-semibold text-primary hover:underline"
+                onClick={() => navigate("/passwordUpdate")}
+              >
+                Change Password
+              </span>
               </fieldset>
             </div>
             <div className="flex justify-between">

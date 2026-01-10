@@ -21,7 +21,7 @@ const NavBar = () => {
       dispatch(removeConnectionRequest());
       navigate("/login");
     } catch(err) {
-      console.log(err);
+      console.log(err.message || "Something went wrong");
     }
   }
   

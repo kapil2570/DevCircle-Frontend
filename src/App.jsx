@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import appStore from './Utils/appStore';
 import ConnectionsandRequets from "./Components/ConnectionsAndRequests";
 import SignUp from "./Components/SignUp";
+import PasswordUpdate from "./Components/PasswordUpdate";
 
 function App() {
 
@@ -26,6 +27,7 @@ function App() {
               <Route path="/" element={ <Feed /> }/>
               <Route path="/profile" element={<Profile />} />
               <Route path="/connections" element={<ConnectionsandRequets />} />
+              <Route path="/passwordUpdate" element={<PasswordUpdate />} />
             </Route>
           </Routes>
         </BrowserRouter>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import FetchAPI from "../Helpers/FetchAPI";
 import { useDispatch, useSelector } from "react-redux";
 import { addFeed } from "../Utils/feedSlice";
-import FeedCards from "./feedCards";
+import FeedCards from "./FeedCard";
 import Loader from "./Loader";
 
 const Feed = () => {

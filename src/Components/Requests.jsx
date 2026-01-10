@@ -1,13 +1,14 @@
 import React from "react";
 import ConnectionRequestCard from "./ConnectionRequestCard";
 
-const Requests = ({ requests, onAccept, onReject }) => {
+const Requests = ({ requests, onAccept, onReject, openProfile }) => {
+
   return (
     <div className="flex justify-center px-4 py-6">
       <div className="w-full max-w-3xl space-y-5">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold text-base-content">Requests</h1>
-          <span className="text-sm text-base-content/60">
+          <span className="text-sm text-base-content/60 pr-2">
             {requests?.length || 0} total
           </span>
         </div>
@@ -19,6 +20,7 @@ const Requests = ({ requests, onAccept, onReject }) => {
               request={request}
               onAccept={onAccept}
               onReject={onReject}
+              openProfile={openProfile}
             />
           ))
         ) : (

@@ -1,14 +1,14 @@
 import React, { useEffect } from "react";
 import ConnectionCard from "./ConnectionCard";
 
-const Connections = ({ connections }) => {
+const Connections = ({ connections, openProfile }) => {
   return (
     <div className="flex justify-center px-4 py-6">
       <div className="w-full max-w-3xl space-y-6">
         {/* Page Header */}
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold text-base-content">Connections</h1>
-          <span className="text-sm text-base-content/60">
+          <span className="text-sm text-base-content/60 pr-2">
             {connections?.length || 0} total
           </span>
         </div>
@@ -22,6 +22,7 @@ const Connections = ({ connections }) => {
                   key={user._id}
                   user={user}
                   onMessage={() => onMessage(user)}
+                  openProfile={openProfile}
                 />
               ))}
             </div>

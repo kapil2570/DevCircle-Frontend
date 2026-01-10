@@ -1,4 +1,4 @@
-const ConnectionCard = ({ user, onMessage }) => {
+const ConnectionCard = ({ user, onMessage, openProfile }) => {
   const {
     firstName,
     lastName,
@@ -18,6 +18,7 @@ const ConnectionCard = ({ user, onMessage }) => {
             src={photoUrl}
             alt={`${firstName} ${lastName}`}
             className="h-16 w-16 rounded-full object-cover ring-2 ring-primary"
+            onClick={() => openProfile(user)}
           />
 
           {/* Info Section */}

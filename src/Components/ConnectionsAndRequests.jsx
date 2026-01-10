@@ -6,10 +6,13 @@ import { addConnections } from "../Utils/connectionsSlice";
 import FetchAPI from "../Helpers/FetchAPI";
 import { addConnectionRequets } from "../Utils/connectionRequestsSlice";
 import Loader from "./Loader";
+import ProfileModal from "./ProfileModal";
 
 const ConnectionsandRequests = () => {
   const [activeTab, setActiveTab] = useState("requests");
   const [loader, setLoader] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [selectedUser, setSelectedUser] = useState({});
 
   const connections = useSelector((store) => store.connections);
   const requests = useSelector((store) => store.connectionRequests);
@@ -72,9 +75,20 @@ const ConnectionsandRequests = () => {
     setLoader(false);
   };
 
+  const openProfile = (user) => {
+    setSelectedUser(user)
+    setShowProfileModal(true);
+  }
+
+  const closeProfile = () => {
+    setShowProfileModal(false);
+    setSelectedUser({});
+  }
+
   return (
     <div className="relative">
       {loader && <Loader />}
+      {showProfileModal && <ProfileModal user={selectedUser} onClose={closeProfile} />}
       <div className="border-4 shadow-md border-base-300">
         <div className="flex items-center justify-between bg-base-200 px-6 py-2 shadow-sm">
           {/* Tabs */}
@@ -112,11 +126,12 @@ const ConnectionsandRequests = () => {
             requests={requests}
             onAccept={handleAccept}
             onReject={handleReject}
+            openProfile={openProfile}
           />
         )}
 
         {activeTab === "connections" && (
-          <Connections connections={connections} onMessage={onMessage} />
+          <Connections connections={connections} onMessage={onMessage} openProfile={openProfile} />
         )}
       </div>
     </div>

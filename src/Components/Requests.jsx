@@ -1,7 +1,7 @@
 import React from "react";
 import ConnectionRequestCard from "./ConnectionRequestCard";
 
-const Requests = ({ requests, onAccept, onReject, openProfile }) => {
+const Requests = ({ requests, reviewRequest, openProfile }) => {
 
   return (
     <div className="flex justify-center px-4 py-6">
@@ -18,8 +18,7 @@ const Requests = ({ requests, onAccept, onReject, openProfile }) => {
             <ConnectionRequestCard
               key={request._id}
               request={request}
-              onAccept={onAccept}
-              onReject={onReject}
+              reviewRequest={reviewRequest}
               openProfile={openProfile}
             />
           ))

@@ -5,7 +5,10 @@ const connectionRequestsSlice = createSlice({
     initialState: null,
     reducers: {
         addConnectionRequets: (state, action) => action.payload,
-        removeConnectionRequest: (state, action) => null
+        removeConnectionRequest: (state, action) => {
+            const updatedRequestsList = state.filter((item) => item._id !== action.payload);
+            return updatedRequestsList;
+        }
     }
 });
 

@@ -4,7 +4,7 @@ import Requests from "./Requests";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../Utils/connectionsSlice";
 import FetchAPI from "../Helpers/FetchAPI";
-import { addConnectionRequets } from "../Utils/connectionRequestsSlice";
+import { addConnectionRequets, removeConnectionRequest } from "../Utils/connectionRequestsSlice";
 import Loader from "./Loader";
 import ProfileModal from "./ProfileModal";
 
@@ -27,7 +27,7 @@ const ConnectionsandRequests = () => {
       const requests = await FetchAPI("user/requests/received", {}, "GET");
       dispatch(addConnectionRequets(requests.data));
     } catch (err) {
-      console.log(err);
+      console.log(err.message || "Something went wrong");
     }
     setLoader(false);
   };
@@ -42,35 +42,15 @@ const ConnectionsandRequests = () => {
 
   const onMessage = () => {};
 
-  const removeRequetFromFeed = (request) => {
-    const updatedRequestsList = requests.filter(
-      (item) => item._id !== request._id
-    );
-    dispatch(addConnectionRequets(updatedRequestsList));
-  };
-
-  const handleAccept = async (request) => {
+  const reviewRequest = async (request, action) => {
     setLoader(true);
     try {
       const response = await FetchAPI(
-        `request/review/accepted/${request?._id}`
+        `request/review/${action}/${request?._id}`
       );
-      removeRequetFromFeed(request);
+      dispatch(removeConnectionRequest(request._id));
     } catch (err) {
-      console.log(err.message);
-    }
-    setLoader(false);
-  };
-
-  const handleReject = async (request) => {
-    setLoader(true);
-    try {
-      const response = await FetchAPI(
-        `request/review/rejected/${request?._id}`
-      );
-      removeRequetFromFeed(request);
-    } catch (err) {
-      console.log(err.message);
+      console.log(err.message || "Something went wrong");
     }
     setLoader(false);
   };
@@ -124,8 +104,7 @@ const ConnectionsandRequests = () => {
         {activeTab === "requests" && (
           <Requests
             requests={requests}
-            onAccept={handleAccept}
-            onReject={handleReject}
+            reviewRequest={reviewRequest}
             openProfile={openProfile}
           />
         )}

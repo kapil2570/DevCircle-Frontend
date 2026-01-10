@@ -67,7 +67,7 @@ const PasswordUpdate = () => {
               <fieldset className="fieldset">
                 <legend className="fieldset-legend">Current Password</legend>
                 <input
-                  type="text"
+                  type="password"
                   className="input"
                   placeholder="Type here"
                   id="currentPassword"
@@ -78,7 +78,7 @@ const PasswordUpdate = () => {
               <fieldset className="fieldset">
                 <legend className="fieldset-legend">New Password</legend>
                 <input
-                  type="text"
+                  type="password"
                   className="input"
                   placeholder="Type here"
                   id="newPassword"
@@ -89,7 +89,7 @@ const PasswordUpdate = () => {
               <fieldset className="fieldset">
                 <legend className="fieldset-legend">Confirm Password</legend>
                 <input
-                  type="text"
+                  type="password"
                   className="input"
                   placeholder="Type here"
                   id="confirmPassword"

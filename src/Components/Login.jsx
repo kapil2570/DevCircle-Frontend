@@ -23,8 +23,7 @@ const Login = () => {
       dispatch(addUser(response.data));
       navigate("/");
     } catch (err) {
-      setErrorMessage(err.message);
-      console.error(err);
+      setErrorMessage(err.message || "Something went wrong");
     }
     setLoader(false);
   };

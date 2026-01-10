@@ -23,7 +23,7 @@ const Body = () => {
       const response = await FetchAPI("profile/view", {}, "GET");
       dispatch(addUser(response));
     } catch (err) {
-      console.log(err);
+      console.log(err.message || "Something went wrong");
       navigate("/login");
     }
   };

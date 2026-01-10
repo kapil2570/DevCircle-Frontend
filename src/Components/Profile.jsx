@@ -38,7 +38,7 @@ const Profile = () => {
       }));
       // dispatch(addUser(result.data));
     } catch (err) {
-      setErrorMessage(err.message);
+      setErrorMessage(err.message || "Something went wrong");
     }
 
     setLoader(false);
@@ -56,12 +56,12 @@ const Profile = () => {
         photoUrl: profileData?.photoUrl,
         skills: profileData?.skills,
         experience: profileData?.experience,
-        careerGoals: profileData?.careerGoals
+        careerGoals: profileData?.careerGoals,
       };
       const response = await FetchAPI("profile/edit", payLoad, "PATCH");
       dispatch(addUser(response.data));
     } catch (err) {
-      setErrorMessage(err.message);
+      setErrorMessage(err.message || "Something went wrong");
     }
     setLoader(false);
     setIsUpdated(true);
@@ -122,7 +122,7 @@ const Profile = () => {
               <div className="relative group w-32 h-32">
                 {/* Profile image */}
                 <img
-                  src={profileData?.photoUrl}
+                  src={profileData?.photoUrl || null}
                   alt="Profile"
                   className="h-32 w-32 rounded-full object-cover"
                 />
@@ -167,7 +167,7 @@ const Profile = () => {
                   type="text"
                   className="input"
                   placeholder="Type here"
-                  value={profileData?.firstName}
+                  value={profileData?.firstName || ""}
                   id="firstName"
                   onChange={handleChange}
                 />
@@ -178,7 +178,7 @@ const Profile = () => {
                   type="text"
                   className="input"
                   placeholder="Type here"
-                  value={profileData?.lastName}
+                  value={profileData?.lastName || ""}
                   id="lastName"
                   onChange={handleChange}
                 />
@@ -191,7 +191,7 @@ const Profile = () => {
                   type="text"
                   className="input"
                   placeholder="Type here"
-                  value={profileData?.emailId}
+                  value={profileData?.emailId || ""}
                   disabled
                   // id="emailId"
                   // onChange={handleChange}
@@ -203,17 +203,17 @@ const Profile = () => {
                   type="password"
                   className="input"
                   placeholder="Type here"
-                  value={profileData?.password}
+                  value={profileData?.password || ""}
                   disabled
                   // id="password"
                   // onChange={handleChange}
                 />
                 <span
-                className="cursor-pointer font-semibold text-primary hover:underline"
-                onClick={() => navigate("/passwordUpdate")}
-              >
-                Change Password
-              </span>
+                  className="cursor-pointer font-semibold text-primary hover:underline"
+                  onClick={() => navigate("/passwordUpdate")}
+                >
+                  Change Password
+                </span>
               </fieldset>
             </div>
             <div className="flex justify-between">
@@ -223,7 +223,10 @@ const Profile = () => {
                   type="text"
                   className="input"
                   placeholder="Type here"
-                  value={profileData?.gender}
+                  value={ profileData?.gender ?
+                    profileData?.gender?.charAt(0).toUpperCase() +
+                    profileData?.gender?.slice(1) : ""
+                  }
                   id="gender"
                   onChange={handleChange}
                 />
@@ -234,7 +237,7 @@ const Profile = () => {
                   type="text"
                   className="input"
                   placeholder="Type here"
-                  value={profileData?.age}
+                  value={profileData?.age || ""}
                   id="age"
                   onChange={handleChange}
                 />
@@ -247,7 +250,7 @@ const Profile = () => {
                   type="text"
                   className="textarea h-24 resize-none"
                   placeholder="Type here"
-                  value={profileData?.about}
+                  value={profileData?.about || ""}
                   id="about"
                   onChange={handleChange}
                 />
@@ -260,7 +263,7 @@ const Profile = () => {
                   type="text"
                   className="textarea h-24 resize-none"
                   placeholder="Type here"
-                  value={profileData?.experience}
+                  value={profileData?.experience || ""}
                   id="experience"
                   onChange={handleChange}
                 />
@@ -271,7 +274,7 @@ const Profile = () => {
                   type="text"
                   className="textarea h-24 resize-none"
                   placeholder="Type here"
-                  value={profileData?.careerGoals}
+                  value={profileData?.careerGoals || ""}
                   id="careerGoals"
                   onChange={handleChange}
                 />
@@ -286,7 +289,7 @@ const Profile = () => {
                       <input
                         type="text"
                         placeholder="Type Here"
-                        value={newSkill}
+                        value={newSkill || ""}
                         onChange={(e) => setNewSkill(e.target.value)}
                       />
                     </label>
@@ -303,9 +306,13 @@ const Profile = () => {
             <div className="flex flex-wrap gap-1">
               {profileData?.skills &&
                 Array.isArray(profileData.skills) &&
-                profileData.skills.map((skill) => {
+                profileData.skills.map((skill, index) => {
                   return (
-                    <Chip skill={skill} handleSkillRemove={handleSkillRemove} />
+                    <Chip
+                      key={index}
+                      skill={skill}
+                      handleSkillRemove={handleSkillRemove}
+                    />
                   );
                 })}
             </div>

@@ -2,23 +2,26 @@ import React, { useState } from "react";
 import Loader from "./Loader";
 import FetchAPI from "../Helpers/FetchAPI";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addUser } from "../Utils/userSlice";
 
 const SignUp = () => {
   const [errMessage, setErrMessage] = useState("");
   const [loader, setLoader] = useState(false);
   const [userData, setUserData] = useState({});
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleSignUp = async () => {
     setLoader(true);
     try {
       const response = await FetchAPI("signup", userData, "POST");
-      setLoader(false);
-      navigate("/login");
+      dispatch(addUser(response.data));
+      navigate("/profile");
     } catch (err) {
-      setErrMessage(err.message);
-      setLoader(false);
+      setErrMessage(err.message || "Something went wrong");
     }
+    setLoader(false);
   };
 
   const handleChange = (e) => {

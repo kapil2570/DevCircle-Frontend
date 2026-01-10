@@ -1,6 +1,6 @@
 import React from "react";
 
-const ConnectionRequestCard = ({ request, onAccept, onReject, openProfile }) => {
+const ConnectionRequestCard = ({ request, reviewRequest, openProfile }) => {
 
   return (
     <div className="card bg-base-100 shadow-lg border-2 border-red-100 hover:shadow-xl transition-all duration-300">
@@ -29,13 +29,13 @@ const ConnectionRequestCard = ({ request, onAccept, onReject, openProfile }) => 
           <div className="flex flex-row gap-6">
             <button
               className="btn btn-success btn-md w-24 font-bold"
-              onClick={() => onAccept(request)}
+              onClick={() => reviewRequest(request, "accepted")}
             >
               Accept
             </button>
             <button
               className="btn btn-outline btn-error btn-md w-24 font-bold"
-              onClick={() => onReject(request)}
+              onClick={() => reviewRequest(request, "rejected")}
             >
               Reject
             </button>

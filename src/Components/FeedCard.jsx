@@ -20,32 +20,17 @@ const FeedCards = ({
       }
   }
 
-  const handleIgnore = async () => {
+  const handleAction = async (action) => {
     setLoader(true);
     try {
-      const response = await FetchAPI(
-        `request/send/ignored/${user?._id}`,
+      await FetchAPI(
+        `request/send/${action}/${user?._id}`,
         {},
         "POST"
       );
       await handleIndex();
     } catch (err) {
-      console.log(err.message);
-    }
-    setLoader(false);
-  };
-
-  const handleShowInterest = async () => {
-    setLoader(true);
-    try {
-      const response = await FetchAPI(
-        `request/send/interested/${user?._id}`,
-        {},
-        "POST"
-      );
-      await handleIndex();
-    } catch (err) {
-      console.log(err.message);
+      console.log(err.message || "Something went wrong");
     }
     setLoader(false);
   };
@@ -91,12 +76,12 @@ const FeedCards = ({
               </button>
 
               <div className="card-actions justify-between mt-auto">
-                <button className="btn btn-warning" onClick={handleIgnore}>
+                <button className="btn btn-warning" onClick={() => handleAction("ignored")}>
                   Ignore
                 </button>
                 <button
                   className="btn btn-primary"
-                  onClick={handleShowInterest}
+                  onClick={() => handleAction("interested")}
                 >
                   Interested
                 </button>

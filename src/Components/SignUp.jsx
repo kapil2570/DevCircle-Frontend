@@ -39,7 +39,7 @@ const SignUp = () => {
         <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
           <div className="card-body">
             <div className="flex justify-center">
-              <h2 className="text-2xl font-bold">Register to DevTinder</h2>
+              <h2 className="text-2xl font-bold">Register to DevCircle</h2>
             </div>
             <div>
               <fieldset className="fieldset">

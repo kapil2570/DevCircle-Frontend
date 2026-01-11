@@ -4,7 +4,7 @@ import FetchAPI from '../Helpers/FetchAPI';
 import { removeUser } from '../Utils/userSlice';
 import { removeFeed } from '../Utils/feedSlice';
 import { removeConnections } from '../Utils/connectionsSlice';
-import { removeConnectionRequest } from '../Utils/connectionRequestsSlice';
+import { clearConnectionRequests } from '../Utils/connectionRequestsSlice';
 
 const NavBar = () => {
 
@@ -18,7 +18,7 @@ const NavBar = () => {
       dispatch(removeUser());
       dispatch(removeFeed());
       dispatch(removeConnections());
-      dispatch(removeConnectionRequest());
+      dispatch(clearConnectionRequests());
       navigate("/login");
     } catch(err) {
       console.log(err.message || "Something went wrong");

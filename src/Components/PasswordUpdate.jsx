@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { removeUser } from "../Utils/userSlice";
 import { removeFeed } from "../Utils/feedSlice";
 import { removeConnections } from "../Utils/connectionsSlice";
-import { removeConnectionRequest } from "../Utils/connectionRequestsSlice";
+import { clearConnectionRequests } from "../Utils/connectionRequestsSlice";
 import { useDispatch } from "react-redux";
 
 const PasswordUpdate = () => {
@@ -38,7 +38,7 @@ const PasswordUpdate = () => {
       dispatch(removeUser());
       dispatch(removeFeed());
       dispatch(removeConnections());
-      dispatch(removeConnectionRequest());
+      dispatch(clearConnectionRequests());
       navigate("/login");
     } catch (err) {
       setErrMessage(err.message || "Something went wrong");

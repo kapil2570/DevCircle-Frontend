@@ -24,7 +24,7 @@ const Profile = () => {
       const formData = new FormData();
       formData.append("photo", file);
       const response = await fetch(
-        "http://localhost:3000/profile/upload-photo",
+        "/api/profile/upload-photo",
         {
           method: "PATCH",
           credentials: "include",

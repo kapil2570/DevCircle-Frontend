@@ -12,7 +12,7 @@ export default async function FetchAPI(apiEndPoint, data, method) {
         options.body = JSON.stringify(data);
     }
 
-    const url = `http://localhost:3000/${apiEndPoint}`;
+    const url = `/api/${apiEndPoint}`;
     try {
         const result = await fetch(url, options);
         const response = await result.json();

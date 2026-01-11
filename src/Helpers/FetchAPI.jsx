@@ -1,3 +1,5 @@
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export default async function FetchAPI(apiEndPoint, data, method) {
 
     const options = {
@@ -12,7 +14,7 @@ export default async function FetchAPI(apiEndPoint, data, method) {
         options.body = JSON.stringify(data);
     }
 
-    const url = `/api/${apiEndPoint}`;
+    const url = `${BASE_URL}/${apiEndPoint}`;
     try {
         const result = await fetch(url, options);
         const response = await result.json();

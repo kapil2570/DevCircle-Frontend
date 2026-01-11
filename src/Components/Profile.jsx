@@ -5,6 +5,7 @@ import FetchAPI from "../Helpers/FetchAPI";
 import { addUser } from "../Utils/userSlice";
 import Loader from "./Loader";
 import { useNavigate } from "react-router-dom";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const Profile = () => {
   const user = useSelector((store) => store.user);
@@ -24,7 +25,7 @@ const Profile = () => {
       const formData = new FormData();
       formData.append("photo", file);
       const response = await fetch(
-        "/api/profile/upload-photo",
+        `${BASE_URL}/profile/upload-photo`,
         {
           method: "PATCH",
           credentials: "include",

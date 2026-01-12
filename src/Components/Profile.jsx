@@ -111,8 +111,8 @@ const Profile = () => {
     <div className="relative">
       {loader && <Loader />}
       <div className="flex mt-3 justify-center items-center">
-        <div className="card w-[30%] bg-base-100 shadow-sm border-2 border-amber-200">
-          <div className="card-body h-[68vh] overflow-auto pr-2 custom-scroll">
+        <div className="card w-full max-w-md bg-base-100 shadow-sm border-2 border-amber-200">
+          <div className="card-body h-[63vh] sm:h-[68vh] overflow-auto pr-2 custom-scroll">
             <div className="flex justify-center">
               <h2 className="text-2xl font-bold">Your Profile</h2>
             </div>

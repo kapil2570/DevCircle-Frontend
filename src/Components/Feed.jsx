@@ -34,10 +34,10 @@ const Feed = () => {
   }, []);
 
   return (
-    <div className="relative flex justify-center items-center h-[85vh]">
+    <div className="relative flex justify-center min-h-[calc(100vh-120px)] items-center">
       {loader && <Loader />}
       {feed && feed.length > 0 ? (
-        <div className="bg-red-300 rounded-box max-w-100 p-4 my-20 mx-158 flex justify-center">
+        <div className="bg-red-300 rounded-box max-w-md w-full p-4 flex justify-center">
           <FeedCards
             user={feed[currCardIndex]}
             currCardIndex={currCardIndex}
@@ -48,7 +48,7 @@ const Feed = () => {
           />
         </div>
       ) : (
-        <div className="flex h-60 w-150 items-center justify-center rounded-xl bg-base-200 text-center">
+        <div className="flex w-full max-w-xl items-center justify-center rounded-xl p-25 bg-base-200 text-center">
           <p className="text-2xl font-semibold text-base-content/60">
             That's it For Now 😉
           </p>

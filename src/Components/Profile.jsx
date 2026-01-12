@@ -24,14 +24,11 @@ const Profile = () => {
     try {
       const formData = new FormData();
       formData.append("photo", file);
-      const response = await fetch(
-        `${BASE_URL}/profile/upload-photo`,
-        {
-          method: "PATCH",
-          credentials: "include",
-          body: formData,
-        }
-      );
+      const response = await fetch(`${BASE_URL}/profile/upload-photo`, {
+        method: "PATCH",
+        credentials: "include",
+        body: formData,
+      });
       const result = await response.json();
       setProfileData((prev) => ({
         ...prev,
@@ -60,12 +57,12 @@ const Profile = () => {
         careerGoals: profileData?.careerGoals,
       };
       const response = await FetchAPI("profile/edit", payLoad, "PATCH");
+      setIsUpdated(true);
       dispatch(addUser(response.data));
     } catch (err) {
       setErrorMessage(err.message || "Something went wrong");
     }
     setLoader(false);
-    setIsUpdated(true);
     setTimeout(() => {
       setIsUpdated(false);
     }, 1000);
@@ -115,7 +112,7 @@ const Profile = () => {
       {loader && <Loader />}
       <div className="flex mt-3 justify-center items-center">
         <div className="card w-[30%] bg-base-100 shadow-sm border-2 border-amber-200">
-          <div className="card-body h-[73vh] overflow-auto pr-2 custom-scroll">
+          <div className="card-body h-[68vh] overflow-auto pr-2 custom-scroll">
             <div className="flex justify-center">
               <h2 className="text-2xl font-bold">Your Profile</h2>
             </div>
@@ -224,9 +221,11 @@ const Profile = () => {
                   type="text"
                   className="input"
                   placeholder="Type here"
-                  value={ profileData?.gender ?
-                    profileData?.gender?.charAt(0).toUpperCase() +
-                    profileData?.gender?.slice(1) : ""
+                  value={
+                    profileData?.gender
+                      ? profileData?.gender?.charAt(0).toUpperCase() +
+                        profileData?.gender?.slice(1)
+                      : ""
                   }
                   id="gender"
                   onChange={handleChange}
@@ -317,7 +316,13 @@ const Profile = () => {
                   );
                 })}
             </div>
+            {errMessage && (
+              <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
+                <span>{errMessage}</span>
+              </div>
+            )}
           </div>
+          
           <div className="mt-6">
             <button
               onClick={handleUpdate}

@@ -37,7 +37,7 @@ const FeedCards = ({
 
   return (
     // <div className="">
-    <div className="relative w-100 h-130 perspective">
+    <div className="relative w-full max-w-md min-h-[calc(100vh-10rem)] perspective">
       <div
         className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
           isFlipped ? "rotate-y-180" : ""
@@ -50,7 +50,7 @@ const FeedCards = ({
               <img
                 src={user?.photoUrl}
                 alt="profile"
-                className="h-72 w-full object-cover"
+                className="max-h-[35vh] w-full object-contain bg-black"
               />
             </figure>
 
@@ -59,7 +59,7 @@ const FeedCards = ({
                 {user?.firstName} {user?.lastName}
               </h2>
 
-              {user.age && user.gender && (
+              {user?.age && user?.gender && (
                 <p className="text-sm text-base-content/70">
                   {user?.age},{" "}
                   {user?.gender.charAt(0).toUpperCase() + user?.gender.slice(1)}
@@ -95,7 +95,7 @@ const FeedCards = ({
           <div className="card bg-base-100 h-full shadow-md">
             <div className="card-body">
               <h3 className="text-lg font-semibold">Skills</h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 max-h-9 overflow-y-auto">
                 {user?.skills?.length > 0 ? (
                   user?.skills.map((skill) => (
                     <span key={skill} className="badge badge-outline">
@@ -109,13 +109,18 @@ const FeedCards = ({
                 )}
               </div>
 
-              <h3 className="text-lg font-semibold mt-4">Experience</h3>
-              <p className="text-sm text-base-content/70 max-h-24 overflow-y-auto pr-1">
+              <h3 className="text-lg font-semibold mt-2">About</h3>
+              <p className="text-sm text-base-content/70 max-h-13 overflow-y-auto pr-1">
+                {user?.about || "Not provided"}
+              </p>
+
+              <h3 className="text-lg font-semibold mt-2">Experience</h3>
+              <p className="text-sm text-base-content/70 max-h-13 overflow-y-auto pr-1">
                 {user?.experience || "Not provided"}
               </p>
 
-              <h3 className="text-lg font-semibold mt-4">Career Goals</h3>
-              <p className="text-sm text-base-content/70 max-h-24 overflow-y-auto pr-1">
+              <h3 className="text-lg font-semibold mt-2">Career Goals</h3>
+              <p className="text-sm text-base-content/70 max-h-13 overflow-y-auto pr-1">
                 {user?.careerGoals || "Not provided"}
               </p>
 

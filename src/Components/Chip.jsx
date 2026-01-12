@@ -1,6 +1,6 @@
 const Chip = ({ skill, handleSkillRemove }) => {
   return (
-    <div className="relative w-fit flex items-center rounded-md bg-green-600 text-black py-0.5 pl-2.5 pr-8 text-md shadow-sm font-bold">
+    <div className="relative w-fit flex items-center rounded-md bg-green-600 text-black py-0.5 pl-2.5 pr-8 text-sm shadow-sm font-bold">
       {skill}
 
       <button

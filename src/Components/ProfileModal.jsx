@@ -79,7 +79,7 @@ const ProfileModal = ({ user, onClose }) => {
                 <div className="card-body">
                   <h3 className="text-lg font-semibold">Skills</h3>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 max-h-11 overflow-y-auto">
                     {user?.skills?.length > 0 ? (
                       user?.skills.map((skill) => (
                         <span key={skill} className="badge badge-outline">
@@ -93,13 +93,18 @@ const ProfileModal = ({ user, onClose }) => {
                     )}
                   </div>
 
+                  <h3 className="text-lg font-semibold mt-2">About</h3>
+                  <p className="text-sm text-base-content/70 max-h-17 overflow-y-auto pr-1">
+                    {user?.about || "Not provided"}
+                  </p>
+
                   <h3 className="text-lg font-semibold mt-4">Experience</h3>
-                  <p className="text-sm text-base-content/70 max-h-24 overflow-y-auto">
+                  <p className="text-sm text-base-content/70 max-h-15 overflow-y-auto">
                     {user?.experience || "Not provided"}
                   </p>
 
                   <h3 className="text-lg font-semibold mt-4">Career Goals</h3>
-                  <p className="text-sm text-base-content/70 max-h-24 overflow-y-auto">
+                  <p className="text-sm text-base-content/70 max-h-15 overflow-y-auto">
                     {user?.careerGoals || "Not provided"}
                   </p>
 

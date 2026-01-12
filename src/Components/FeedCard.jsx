@@ -37,7 +37,7 @@ const FeedCards = ({
 
   return (
     // <div className="">
-    <div className="relative w-full max-w-md min-h-[calc(100vh-10rem)] perspective">
+    <div className="relative w-full max-w-md min-h-[calc(100dvh-10rem)] perspective">
       <div
         className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
           isFlipped ? "rotate-y-180" : ""
@@ -50,7 +50,7 @@ const FeedCards = ({
               <img
                 src={user?.photoUrl}
                 alt="profile"
-                className="max-h-[35vh] w-full object-contain bg-black"
+                className="max-h-[30dvh] sm:max-h-[35vh] w-full object-contain bg-black"
               />
             </figure>
 

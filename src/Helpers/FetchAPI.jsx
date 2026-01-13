@@ -17,9 +17,10 @@ export default async function FetchAPI(apiEndPoint, data, method) {
     const url = `${BASE_URL}/${apiEndPoint}`;
     try {
         const result = await fetch(url, options);
-        const response = await result.json();
-        if(result.status != 200)
+        // if(result.status != 200)
+        if(!result.ok)
             throw new Error(response.message || "Something went wrong");
+        const response = await result.json();
         return response;
     } catch(err) {
         throw new Error(err.message || "Something went wrong")

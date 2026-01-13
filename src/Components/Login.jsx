@@ -3,12 +3,11 @@ import FetchAPI from "../Helpers/FetchAPI";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { addUser } from "../Utils/userSlice";
-import Loader from "./Loader";
+import { hideLoader, showLoader } from "../Utils/uiSlice";
 
 const Login = () => {
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("");
-  const [loader, setLoader] = useState(false);
   const [errMessage, setErrorMessage] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -17,7 +16,7 @@ const Login = () => {
     if (!emailId || !password) {
       alert("Please fill Email ID and Password");
     }
-    setLoader(true);
+    dispatch(showLoader());
     try {
       const response = await FetchAPI("login", { emailId, password }, "POST");
       dispatch(addUser(response.data));
@@ -25,12 +24,11 @@ const Login = () => {
     } catch (err) {
       setErrorMessage(err.message || "Something went wrong");
     }
-    setLoader(false);
+    dispatch(hideLoader());
   };
 
   return (
     <div className="relative min-h-screen">
-      {loader && <Loader />}
       <div className="flex h-screen justify-center items-center">
         <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
           <div className="card-body">

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Loader from "./Loader";
 import FetchAPI from "../Helpers/FetchAPI";
 import { useNavigate } from "react-router-dom";
 import { removeUser } from "../Utils/userSlice";
@@ -7,11 +6,11 @@ import { removeFeed } from "../Utils/feedSlice";
 import { removeConnections } from "../Utils/connectionsSlice";
 import { clearConnectionRequests } from "../Utils/connectionRequestsSlice";
 import { useDispatch } from "react-redux";
+import { hideLoader, showLoader } from "../Utils/uiSlice";
 
 const PasswordUpdate = () => {
   const [errMessage, setErrMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-  const [loader, setLoader] = useState(false);
   const [userInput, setUserInput] = useState({});
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -24,12 +23,12 @@ const PasswordUpdate = () => {
     );
 
   const handlePasswordUpdate = async () => {
-    setLoader(true);
+    dispatch(showLoader());
     setErrMessage("");
     setSuccessMessage("");
     try {
       await FetchAPI("profile/updatePassword", userInput, "PATCH");
-      setLoader(false);
+      dispatch(hideLoader());
       setSuccessMessage(
         "Password updated successfully. Redirecting to login..."
       );
@@ -42,7 +41,7 @@ const PasswordUpdate = () => {
       navigate("/login");
     } catch (err) {
       setErrMessage(err.message || "Something went wrong");
-      setLoader(false);
+      dispatch(hideLoader());
     }
   };
 
@@ -56,7 +55,6 @@ const PasswordUpdate = () => {
 
   return (
     <div className="relative">
-      {loader && <Loader />}
       <div className="flex h-[80vh] justify-center items-center">
         <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
           <div className="card-body">

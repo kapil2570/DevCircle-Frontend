@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import FetchAPI from "../Helpers/FetchAPI";
+import { hideLoader, showLoader } from "../Utils/uiSlice";
 
 const FeedCards = ({
   user,
@@ -7,7 +8,6 @@ const FeedCards = ({
   setCurrCardIndex,
   feed,
   getFeed,
-  setLoader,
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -21,7 +21,7 @@ const FeedCards = ({
   }
 
   const handleAction = async (action) => {
-    setLoader(true);
+    dispatch(showLoader());
     try {
       await FetchAPI(
         `request/send/${action}/${user?._id}`,
@@ -32,7 +32,7 @@ const FeedCards = ({
     } catch (err) {
       console.log(err.message || "Something went wrong");
     }
-    setLoader(false);
+    dispatch(hideLoader());
   };
 
   return (

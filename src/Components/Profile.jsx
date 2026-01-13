@@ -3,10 +3,10 @@ import Chip from "./Chip";
 import { useDispatch, useSelector } from "react-redux";
 import FetchAPI from "../Helpers/FetchAPI";
 import { addUser } from "../Utils/userSlice";
-import Loader from "./Loader";
 import { useNavigate } from "react-router-dom";
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 import imageCompression from "browser-image-compression";
+import { hideLoader, showLoader } from "../Utils/uiSlice";
 
 const Profile = () => {
   const user = useSelector((store) => store.user);
@@ -15,13 +15,12 @@ const Profile = () => {
   const [newSkill, setNewSkill] = useState("");
   const [profileData, setProfileData] = useState({});
   const [errMessage, setErrorMessage] = useState("");
-  const [loader, setLoader] = useState(false);
   const [isUpdated, setIsUpdated] = useState(false);
 
   const handlePhotoUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    setLoader(true);
+    dispatch(showLoader());
     try {
       const compressedFile = await imageCompression(file, {
         maxSizeMB: 1,
@@ -49,11 +48,11 @@ const Profile = () => {
       setErrorMessage(err.message || "Something went wrong");
     }
 
-    setLoader(false);
+    dispatch(hideLoader());
   };
 
   const handleUpdate = async () => {
-    setLoader(true);
+    dispatch(showLoader());
     try {
       const payLoad = {
         firstName: profileData?.firstName,
@@ -72,7 +71,7 @@ const Profile = () => {
     } catch (err) {
       setErrorMessage(err.message || "Something went wrong");
     }
-    setLoader(false);
+    dispatch(hideLoader());
     setTimeout(() => {
       setIsUpdated(false);
     }, 1000);
@@ -119,7 +118,6 @@ const Profile = () => {
 
   return (
     <div className="relative">
-      {loader && <Loader />}
       <div className="flex mt-3 justify-center items-center">
         <div className="card w-full max-w-md bg-base-100 shadow-sm border-2 border-amber-200">
           <div className="card-body h-[63vh] sm:h-[68vh] overflow-auto pr-2 custom-scroll">

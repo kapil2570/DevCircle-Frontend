@@ -5,12 +5,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../Utils/connectionsSlice";
 import FetchAPI from "../Helpers/FetchAPI";
 import { addConnectionRequets, removeConnectionRequest } from "../Utils/connectionRequestsSlice";
-import Loader from "./Loader";
 import ProfileModal from "./ProfileModal";
+import { hideLoader, showLoader } from "../Utils/uiSlice";
 
 const ConnectionsandRequests = () => {
   const [activeTab, setActiveTab] = useState("requests");
-  const [loader, setLoader] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState({});
 
@@ -19,7 +18,7 @@ const ConnectionsandRequests = () => {
   const dispatch = useDispatch();
 
   const getConnectionsandRequests = async () => {
-    setLoader(true);
+    dispatch(showLoader());
     try {
       const connections = await FetchAPI("user/connections", {}, "GET");
       dispatch(addConnections(connections.data));
@@ -29,7 +28,7 @@ const ConnectionsandRequests = () => {
     } catch (err) {
       console.log(err.message || "Something went wrong");
     }
-    setLoader(false);
+    dispatch(hideLoader());
   };
 
   useEffect(() => {
@@ -43,7 +42,7 @@ const ConnectionsandRequests = () => {
   const onMessage = () => {};
 
   const reviewRequest = async (request, action) => {
-    setLoader(true);
+    dispatch(showLoader());
     try {
       const response = await FetchAPI(
         `request/review/${action}/${request?._id}`
@@ -52,7 +51,7 @@ const ConnectionsandRequests = () => {
     } catch (err) {
       console.log(err.message || "Something went wrong");
     }
-    setLoader(false);
+    dispatch(hideLoader());
   };
 
   const openProfile = (user) => {
@@ -67,7 +66,6 @@ const ConnectionsandRequests = () => {
 
   return (
     <div className="relative">
-      {loader && <Loader />}
       {showProfileModal && <ProfileModal user={selectedUser} onClose={closeProfile} />}
       <div className="border-4 shadow-md border-base-300">
         <div className="flex items-center justify-between bg-base-200 px-6 py-2 shadow-sm">

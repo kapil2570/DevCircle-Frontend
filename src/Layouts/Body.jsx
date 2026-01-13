@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import NavBar from "../Components/NavBar";
 import { Outlet, useNavigate } from "react-router-dom";
 import Footer from "../Components/Footer";
@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 const Body = () => {
 
+  
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userData = useSelector((store) => store.user);
@@ -29,7 +30,7 @@ const Body = () => {
   };
 
   return (
-    <div>
+    <div className="relative">
       <NavBar />
       <Outlet />
       <Footer />

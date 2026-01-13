@@ -3,17 +3,16 @@ import FetchAPI from "../Helpers/FetchAPI";
 import { useDispatch, useSelector } from "react-redux";
 import { addFeed } from "../Utils/feedSlice";
 import FeedCards from "./FeedCard";
-import Loader from "./Loader";
+import { hideLoader, showLoader } from "../Utils/uiSlice";
 
 const Feed = () => {
-  const [loader, setLoader] = useState(false);
   const [currCardIndex, setCurrCardIndex] = useState(0);
   const [paginationLimit, setPaginationLimit] = useState(10);
   const feed = useSelector((store) => store.feed);
   const dispatch = useDispatch();
 
   const getFeed = async () => {
-    setLoader(true);
+    dispatch(showLoader());
     try {
       const response = await FetchAPI(
         `user/feed?limit=${paginationLimit}`,
@@ -24,7 +23,7 @@ const Feed = () => {
     } catch (err) {
       console.log(err.message || "Something went wrong");
     }
-    setLoader(false);
+    dispatch(hideLoader());
   };
 
   useEffect(() => {
@@ -35,7 +34,6 @@ const Feed = () => {
 
   return (
     <div className="relative flex justify-center min-h-[calc(100vh-120px)] items-center">
-      {loader && <Loader />}
       {feed && feed.length > 0 ? (
         <div className="bg-red-300 rounded-box max-w-md w-full p-4 flex justify-center">
           <FeedCards
@@ -44,7 +42,6 @@ const Feed = () => {
             setCurrCardIndex={setCurrCardIndex}
             feed={feed}
             getFeed={getFeed}
-            setLoader={setLoader}
           />
         </div>
       ) : (

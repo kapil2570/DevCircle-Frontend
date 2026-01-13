@@ -1,19 +1,18 @@
 import React, { useState } from "react";
-import Loader from "./Loader";
 import FetchAPI from "../Helpers/FetchAPI";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addUser } from "../Utils/userSlice";
+import { hideLoader, showLoader } from "../Utils/uiSlice";
 
 const SignUp = () => {
   const [errMessage, setErrMessage] = useState("");
-  const [loader, setLoader] = useState(false);
   const [userData, setUserData] = useState({});
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleSignUp = async () => {
-    setLoader(true);
+    dispatch(showLoader());
     try {
       const response = await FetchAPI("signup", userData, "POST");
       dispatch(addUser(response.data));
@@ -21,7 +20,7 @@ const SignUp = () => {
     } catch (err) {
       setErrMessage(err.message || "Something went wrong");
     }
-    setLoader(false);
+    dispatch(hideLoader());
   };
 
   const handleChange = (e) => {
@@ -34,7 +33,6 @@ const SignUp = () => {
 
   return (
     <div className="relative min-h-screen">
-      {loader && <Loader />}
       <div className="flex h-screen justify-center items-center">
         <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
           <div className="card-body">

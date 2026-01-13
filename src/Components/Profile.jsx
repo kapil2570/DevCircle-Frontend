@@ -6,6 +6,7 @@ import { addUser } from "../Utils/userSlice";
 import Loader from "./Loader";
 import { useNavigate } from "react-router-dom";
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+import imageCompression from "browser-image-compression";
 
 const Profile = () => {
   const user = useSelector((store) => store.user);
@@ -22,8 +23,13 @@ const Profile = () => {
     if (!file) return;
     setLoader(true);
     try {
+      const compressedFile = await imageCompression(file, {
+        maxSizeMB: 1,
+        maxWidthOrHeight: 1024,
+        useWebWorker: true
+      });
       const formData = new FormData();
-      formData.append("photo", file);
+      formData.append("photo", compressedFile);
       const response = await fetch(`${BASE_URL}/profile/upload-photo`, {
         method: "PATCH",
         credentials: "include",

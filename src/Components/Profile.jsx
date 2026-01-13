@@ -29,6 +29,10 @@ const Profile = () => {
         credentials: "include",
         body: formData,
       });
+      if(!response.ok) {
+        const text = await response.text();
+        throw new Error(text);
+      }
       const result = await response.json();
       setProfileData((prev) => ({
         ...prev,

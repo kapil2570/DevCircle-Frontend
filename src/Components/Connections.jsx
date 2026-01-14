@@ -14,7 +14,7 @@ const Connections = ({ connections, openProfile }) => {
         </div>
 
         {/* Connections List */}
-        <div className="h-[58vh] overflow-y-auto pr-2 custom-scroll">
+        <div className="h-[calc(100vh-400px)] sm:h-[58vh] overflow-y-auto pr-2 custom-scroll">
           {Array.isArray(connections) && connections.length > 0 ? (
             <div className="space-y-4">
               {connections.map((user) => (

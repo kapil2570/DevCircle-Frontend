@@ -12,7 +12,7 @@ const Requests = ({ requests, reviewRequest, openProfile }) => {
             {requests?.length || 0} total
           </span>
         </div>
-        <div className="h-[58vh] overflow-y-auto pr-2 custom-scroll">
+        <div className="h-[calc(100vh-380px)] sm:h-[58vh] overflow-y-auto pr-2 custom-scroll">
         {Array.isArray(requests) && requests.length > 0 ? (
           requests.map((request) => (
             <ConnectionRequestCard

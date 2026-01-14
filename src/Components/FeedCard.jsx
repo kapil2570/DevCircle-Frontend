@@ -39,7 +39,7 @@ const FeedCards = ({
 
   return (
     // <div className="">
-    <div className="relative w-full max-w-md min-h-[calc(100dvh-11rem)] perspective">
+    <div className="relative w-full max-w-md perspective">
       <div
         className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
           isFlipped ? "rotate-y-180" : ""

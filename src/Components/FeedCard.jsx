@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import FetchAPI from "../Helpers/FetchAPI";
 import { hideLoader, showLoader } from "../Utils/uiSlice";
+import { useDispatch } from "react-redux";
 
 const FeedCards = ({
   user,
@@ -10,6 +11,7 @@ const FeedCards = ({
   getFeed,
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  const dispatch = useDispatch();
 
   const handleIndex = async () => {
     if (currCardIndex === feed.length - 1) {
@@ -37,7 +39,7 @@ const FeedCards = ({
 
   return (
     // <div className="">
-    <div className="relative w-full max-w-md min-h-[calc(100dvh-10rem)] perspective">
+    <div className="relative w-full max-w-md min-h-[calc(100dvh-11rem)] perspective">
       <div
         className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
           isFlipped ? "rotate-y-180" : ""

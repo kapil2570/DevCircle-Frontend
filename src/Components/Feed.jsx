@@ -33,7 +33,7 @@ const Feed = () => {
   }, []);
 
   return (
-    <div className="relative flex justify-center min-h-[calc(100vh-130px)] items-center">
+    <div className="relative flex justify-center min-h-[calc(100vh-120px)] items-center">
       {feed && feed.length > 0 ? (
         <div className="bg-red-300 rounded-box max-w-md w-full p-4 flex justify-center">
           <FeedCards

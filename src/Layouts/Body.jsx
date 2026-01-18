@@ -7,6 +7,7 @@ import { addUser } from "../Utils/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { createSocketConnection } from "../Utils/socket";
 import { setOnlineUsers, userOffline, userOnline } from "../Utils/onlineUsersSlice"; 
+import Loader from "../Components/Loader";
 
 const Body = () => {
 
@@ -61,6 +62,10 @@ const Body = () => {
       navigate("/login");
     }
   };
+
+  if(!user) {
+    return <Loader />
+  }
 
   return (
     <div className="relative">

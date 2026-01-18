@@ -7,6 +7,7 @@ import FetchAPI from "../Helpers/FetchAPI";
 import { addConnectionRequets, removeConnectionRequest } from "../Utils/connectionRequestsSlice";
 import ProfileModal from "./ProfileModal";
 import { hideLoader, showLoader } from "../Utils/uiSlice";
+import { useNavigate } from "react-router-dom";
 
 const ConnectionsandRequests = () => {
   const [activeTab, setActiveTab] = useState("requests");
@@ -16,6 +17,7 @@ const ConnectionsandRequests = () => {
   const connections = useSelector((store) => store.connections);
   const requests = useSelector((store) => store.connectionRequests);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const getConnectionsandRequests = async () => {
     dispatch(showLoader());
@@ -39,7 +41,6 @@ const ConnectionsandRequests = () => {
     getConnectionsandRequests();
   };
 
-  const onMessage = () => {};
 
   const reviewRequest = async (request, action) => {
     dispatch(showLoader());
@@ -53,6 +54,15 @@ const ConnectionsandRequests = () => {
     }
     dispatch(hideLoader());
   };
+
+  const onMessage = async (targetUserId) => {
+    try {
+      const response = await FetchAPI(`chat/start/${targetUserId}`, {}, "POST");
+      navigate(`/chat/${response.data?.chatId}`)
+    } catch (err) {
+      console.log(err.message || "Something went wrong");
+    }
+  }
 
   const openProfile = (user) => {
     setSelectedUser(user)

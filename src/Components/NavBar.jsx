@@ -5,6 +5,8 @@ import { removeUser } from '../Utils/userSlice';
 import { removeFeed } from '../Utils/feedSlice';
 import { removeConnections } from '../Utils/connectionsSlice';
 import { clearConnectionRequests } from '../Utils/connectionRequestsSlice';
+import { setOnlineUsers } from '../Utils/onlineUsersSlice';
+import { disconnectSocket, getSocket } from '../Utils/socket';
 
 const NavBar = () => {
 
@@ -19,6 +21,8 @@ const NavBar = () => {
       dispatch(removeFeed());
       dispatch(removeConnections());
       dispatch(clearConnectionRequests());
+      dispatch(setOnlineUsers([]));
+      disconnectSocket();
       navigate("/login");
     } catch(err) {
       console.log(err.message || "Something went wrong");

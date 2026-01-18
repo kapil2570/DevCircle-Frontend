@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import ConnectionCard from "./ConnectionCard";
 
-const Connections = ({ connections, openProfile }) => {
+const Connections = ({ connections, onMessage, openProfile }) => {
   return (
     <div className="flex justify-center px-4">
       <div className="w-full max-w-3xl space-y-3">
@@ -21,7 +21,7 @@ const Connections = ({ connections, openProfile }) => {
                 <ConnectionCard
                   key={user._id}
                   user={user}
-                  onMessage={() => onMessage(user)}
+                  handleMessage = {onMessage}
                   openProfile={openProfile}
                 />
               ))}

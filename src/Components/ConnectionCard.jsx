@@ -1,5 +1,9 @@
-const ConnectionCard = ({ user, onMessage, openProfile }) => {
+import { Link } from "react-router-dom";
+
+
+const ConnectionCard = ({ user, handleMessage, openProfile }) => {
   const {
+    _id,
     firstName,
     lastName,
     age,
@@ -43,9 +47,9 @@ const ConnectionCard = ({ user, onMessage, openProfile }) => {
 
               {/* Message Button */}
               <button
-                onClick={onMessage}
                 className="btn btn-circle btn-outline btn-primary btn-lg"
                 title="Send message"
+                onClick={() => handleMessage(_id)}
               >
                 💬
               </button>

@@ -5,16 +5,49 @@ import Footer from "../Components/Footer";
 import FetchAPI from "../Helpers/FetchAPI";
 import { addUser } from "../Utils/userSlice";
 import { useDispatch, useSelector } from "react-redux";
+import { createSocketConnection } from "../Utils/socket";
+import { setOnlineUsers, userOffline, userOnline } from "../Utils/onlineUsersSlice"; 
 
 const Body = () => {
 
-  
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const userData = useSelector((store) => store.user);
+  const user = useSelector((store) => store.user);
+  const onlineUsers = useSelector((store) => store.onlineUsers);
 
   useEffect(() => {
-    if(!userData) {
+    if(!user) return;
+    
+    const socket = createSocketConnection(user?._id);
+    
+    const fetchOnlineUsers = async () => {
+      try {
+        const response = await FetchAPI("chat/onlineUsers", {}, "GET");
+        dispatch(setOnlineUsers(response.data));
+      } catch(err) {
+        console.log(err.message || "Something went wrong");
+      }
+    }
+    
+    fetchOnlineUsers();
+    
+    socket.on("userOnline", ({userId}) => {
+      dispatch(userOnline(userId));
+    });
+    
+    socket.on("userOffline", ({userId}) => {
+      dispatch(userOffline(userId));
+    });
+    
+    return () => {
+      socket.off("userOnline");
+      socket.off("userOffline");
+    }
+
+  }, [user])
+
+  useEffect(() => {
+    if(!user) {
       fetchUser();
     }
   }, []);

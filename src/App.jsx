@@ -11,6 +11,7 @@ import PasswordUpdate from "./Components/PasswordUpdate";
 import Loader from "./Components/Loader";
 import { useEffect } from "react";
 import { hideLoader, showLoader } from "./Utils/uiSlice";
+import Chat from "./Components/Chat";
 
 function App() {
   const loader = useSelector((store) => store.ui.loader);
@@ -42,6 +43,7 @@ function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/connections" element={<ConnectionsandRequets />} />
           <Route path="/passwordUpdate" element={<PasswordUpdate />} />
+          <Route path="/chat/:chatId" element={<Chat />} />
         </Route>
       </Routes>
     </div>

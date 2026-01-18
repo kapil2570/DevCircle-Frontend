@@ -1,14 +1,18 @@
 import { io } from "socket.io-client";
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const BASE_URL = import.meta.env.VITE_SOCKET_BASE_URL;
 
 let socket = null;
 
 export const createSocketConnection = (userId) => {
 
+    console.log('base url: ', BASE_URL);
+
     if(!socket) {
-        socket = io(BASE_URL, {
-            credentials: 'include',
-            withCredentials: true
+         socket = io(BASE_URL, {
+           path: "/socket.io/",
+           transports: ["websocket"],   
+           credentials: 'include',
+           withCredentials: true
         });
         socket.emit("registerUser");
     } else {

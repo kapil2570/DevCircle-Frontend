@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import { createSocketConnection, getSocket } from "../Utils/socket";
 import FetchAPI from "../Helpers/FetchAPI";
+import { showLoader, hideLoader } from "../Utils/uiSlice";
 
 const Chat = () => {
   const [chatData, setChatData] = useState([]);
@@ -10,6 +11,7 @@ const Chat = () => {
   const [otherUserData, setOtherUserData] = useState({});
   const params = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const connections = useSelector((store) => store.connections);
   const onlineUsers = useSelector((store) => store.onlineUsers);
   const user = useSelector((store) => store.user);
@@ -46,6 +48,7 @@ const Chat = () => {
   }, [chatData]);
 
   const fetchChatData = async () => {
+    dispatch(showLoader());
     try {
       const response = await FetchAPI(`chat/${chatId}`, {}, "GET");
       setChatData(response.data?.messages);
@@ -55,6 +58,7 @@ const Chat = () => {
     } catch (err) {
       navigate("/connections");
     }
+    dispatch(hideLoader());
   };
 
   const sendMessage = () => {

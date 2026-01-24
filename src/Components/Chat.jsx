@@ -71,7 +71,7 @@ const Chat = () => {
   };
 
   return (
-    <div className="flex justify-center items-center w-full h-[80vh]">
+    <div className="flex justify-center items-center w-full h-[75vh] sm:h-[80vh]">
       <div className="flex flex-col w-full h-full sm:w-3/4 border border-gray-700 rounded-xl overflow-hidden">
         <div className="flex items-center gap-4 px-4 py-3 bg-base-100 border-b border-base-300 shadow-sm">
           {/* Avatar */}

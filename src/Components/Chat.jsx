@@ -23,7 +23,7 @@ const Chat = () => {
     socket.current = getSocket();
     if (!user || !chatId || !socket.current) return;
 
-    fetchChatData();
+    // fetchChatData();
 
     socket.current.emit("joinChat", { chatId });
 
@@ -34,7 +34,12 @@ const Chat = () => {
     return () => {
       socket.current.off("messageReceived");
     };
-  }, [chatId, user, socket]);
+  }, [chatId, user]);
+
+  useEffect(() => {
+    if(!user || !chatId) return;
+    fetchChatData();
+  }, [user, chatId])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });

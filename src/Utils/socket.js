@@ -4,9 +4,6 @@ const BASE_URL = import.meta.env.VITE_SOCKET_BASE_URL;
 let socket = null;
 
 export const createSocketConnection = (userId) => {
-
-    console.log('base url: ', BASE_URL);
-
     if(!socket) {
          socket = io(BASE_URL, {
            path: "/socket.io/",
@@ -14,13 +11,8 @@ export const createSocketConnection = (userId) => {
            credentials: 'include',
            withCredentials: true
         });
-        socket.emit("registerUser");
-    } else {
-        socket.emit("registerUser", { userId });
     }
     return socket;
-
-    // return io(BASE_URL);
 };
 
 export const disconnectSocket = () => {

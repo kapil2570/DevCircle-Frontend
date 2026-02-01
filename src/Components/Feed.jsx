@@ -54,9 +54,9 @@ const Feed = () => {
         </div>
       )}
       {isErrorOccurred && (
-        <div className="toast mb-12">
+        <div className="toast toast-top toast-center mb-12">
           <div className="alert alert-error">
-            <span>Couldn't complete the action...</span>
+            <span>Failed to complete the action...</span>
           </div>
         </div>
       )}

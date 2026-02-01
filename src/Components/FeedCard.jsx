@@ -11,28 +11,30 @@ const FeedCards = ({
   getFeed,
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [actionTaken, setActionTaken] = useState(null);
   const dispatch = useDispatch();
 
   const handleIndex = async () => {
     if (currCardIndex === feed.length - 1) {
-        await getFeed();
-        setCurrCardIndex(0);
-      } else {
-        setCurrCardIndex((prev) => prev + 1);
-      }
-  }
+      await getFeed();
+      setCurrCardIndex(0);
+    } else {
+      setCurrCardIndex((prev) => prev + 1);
+    }
+  };
 
   const handleAction = async (action) => {
     dispatch(showLoader());
     try {
-      await FetchAPI(
-        `request/send/${action}/${user?._id}`,
-        {},
-        "POST"
-      );
-      await handleIndex();
+      await FetchAPI(`request/send/${action}/${user?._id}`, {}, "POST");
+      setActionTaken(action);
+      setTimeout(async () => {
+        setActionTaken(null);
+        await handleIndex();
+      }, 1000);
     } catch (err) {
       console.log(err.message || "Something went wrong");
+      setActionTaken(null);
     }
     dispatch(hideLoader());
   };
@@ -78,14 +80,19 @@ const FeedCards = ({
               </button>
 
               <div className="card-actions justify-between mt-auto">
-                <button className="btn btn-warning" onClick={() => handleAction("ignored")}>
-                  Ignore
+                <button
+                  disabled={!!actionTaken}
+                  className={`btn transition-all duration-400 ${actionTaken === "ignored" ? "bg-red-500 text-white" : "btn-warning"}`}
+                  onClick={() => handleAction("ignored")}
+                >
+                  { actionTaken === "ignored" ? "X Ignored" : "Ignore" }
                 </button>
                 <button
-                  className="btn btn-primary"
+                  disabled={!!actionTaken}
+                  className={`btn transition-all duration-400 ${actionTaken === "interested" ? "bg-green-500 text-white" : "btn-primary"}`}
                   onClick={() => handleAction("interested")}
                 >
-                  Interested
+                  { actionTaken === "interested" ? "✓ Request Sent" : "Interested" }
                 </button>
               </div>
             </div>

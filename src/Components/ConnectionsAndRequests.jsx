@@ -44,6 +44,7 @@ const ConnectionsandRequests = () => {
 
 
   const reviewRequest = async (request, action) => {
+    setSuccessMessage(null);
     dispatch(showLoader());
     try {
       const response = await FetchAPI(

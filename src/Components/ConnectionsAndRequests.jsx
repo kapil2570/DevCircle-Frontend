@@ -13,7 +13,8 @@ const ConnectionsandRequests = () => {
   const [activeTab, setActiveTab] = useState("requests");
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState({});
-
+  const [successMessage, setSuccessMessage] = useState(null);
+  const [isErrorOccurred, setIsErrorOccurred] = useState(false);
   const connections = useSelector((store) => store.connections);
   const requests = useSelector((store) => store.connectionRequests);
   const dispatch = useDispatch();
@@ -49,8 +50,16 @@ const ConnectionsandRequests = () => {
         `request/review/${action}/${request?._id}`
       );
       dispatch(removeConnectionRequest(request._id));
+      setSuccessMessage("Successfully " + action + " the request");
+      setTimeout(() => {
+        setSuccessMessage(null);
+      }, 2000);
     } catch (err) {
       console.log(err.message || "Something went wrong");
+      setIsErrorOccurred(true);
+      setTimeout(() => {
+        setIsErrorOccurred(false);
+      }, 1000);
     }
     dispatch(hideLoader());
   };
@@ -121,6 +130,20 @@ const ConnectionsandRequests = () => {
           <Connections connections={connections} onMessage={onMessage} openProfile={openProfile} />
         )}
       </div>
+      {isErrorOccurred && (
+        <div className="toast toast-top toast-center mb-12 font-bold">
+          <div className="alert alert-error">
+            <span>Failed to complete the action...</span>
+          </div>
+        </div>
+      )}
+      {successMessage && (
+        <div className="toast toast-top toast-center mb-12 font-bold">
+          <div className="alert alert-success">
+            <span>{successMessage}</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

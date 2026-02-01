@@ -9,6 +9,7 @@ const FeedCards = ({
   setCurrCardIndex,
   feed,
   getFeed,
+  setIsErrorOccurred
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [actionTaken, setActionTaken] = useState(null);
@@ -35,6 +36,10 @@ const FeedCards = ({
     } catch (err) {
       console.log(err.message || "Something went wrong");
       setActionTaken(null);
+      setIsErrorOccurred(true);
+      setTimeout(() => {
+        setIsErrorOccurred(false);
+      }, 2000);
     }
     dispatch(hideLoader());
   };

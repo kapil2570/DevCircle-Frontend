@@ -8,6 +8,7 @@ import { hideLoader, showLoader } from "../Utils/uiSlice";
 const Feed = () => {
   const [currCardIndex, setCurrCardIndex] = useState(0);
   const [paginationLimit, setPaginationLimit] = useState(10);
+  const [isErrorOccurred, setIsErrorOccurred] = useState(false);
   const feed = useSelector((store) => store.feed);
   const dispatch = useDispatch();
 
@@ -17,7 +18,7 @@ const Feed = () => {
       const response = await FetchAPI(
         `user/feed?limit=${paginationLimit}`,
         {},
-        "GET"
+        "GET",
       );
       dispatch(addFeed(response.data));
     } catch (err) {
@@ -42,6 +43,7 @@ const Feed = () => {
             setCurrCardIndex={setCurrCardIndex}
             feed={feed}
             getFeed={getFeed}
+            setIsErrorOccurred={setIsErrorOccurred}
           />
         </div>
       ) : (
@@ -49,6 +51,13 @@ const Feed = () => {
           <p className="text-2xl font-semibold text-base-content/60">
             That's it For Now 😉
           </p>
+        </div>
+      )}
+      {isErrorOccurred && (
+        <div className="toast mb-12">
+          <div className="alert alert-error">
+            <span>Couldn't complete the action...</span>
+          </div>
         </div>
       )}
     </div>

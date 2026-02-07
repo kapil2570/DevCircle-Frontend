@@ -126,17 +126,17 @@ const Chat = () => {
                   <div className="flex flex-col">
                     <div className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
                       isMe 
-                      ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-br-none" 
+                      ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-br-none" 
                       : "bg-slate-800 text-slate-200 rounded-bl-none border border-slate-700"
                     }`}>
                       {msg.text}
                     </div>
                   </div>
                 </div>
+                <div ref={bottomRef}></div>
               </div>
             );
           })}
-          <div ref={bottomRef}></div>
         </div>
 
         {/* Input Area */}

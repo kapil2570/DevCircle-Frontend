@@ -19,6 +19,7 @@ const Chat = () => {
 
   const socket = useRef(null);
   const bottomRef = useRef(null);
+  const scrollContainerRef = useRef(null); // New ref for the message window
 
   useEffect(() => {
     socket.current = getSocket();
@@ -40,8 +41,14 @@ const Chat = () => {
     fetchChatData();
   }, [user, chatId]);
 
+  // FIXED: TARGETED SCROLL
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({
+        top: scrollContainerRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   }, [chatData]);
 
   const fetchChatData = async () => {
@@ -77,16 +84,18 @@ const Chat = () => {
   const isOnline = onlineUsers.includes(otherUserData?._id);
 
   return (
-    <div className="flex justify-center items-center w-full bg-slate-950 p-2 sm:p-4">
-      {/* Main Chat Container */}
+    // min-h-screen container with flex-col to handle mobile browser toolbars
+    <div className="flex flex-col justify-center items-center w-full bg-slate-950 p-2 sm:p-4 overflow-hidden">
+      
+      {/* Main Chat Container - overflow-hidden is key here */}
       <div className="flex flex-col w-full h-[75vh] max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl">
         
-        {/* Chat Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900/50 border-b border-slate-800 shadow-lg">
+        {/* Chat Header - Stays at top because it's outside the scrollable div */}
+        <div className="flex items-center justify-between px-6 py-4 bg-slate-900/50 border-b border-slate-800 shadow-lg shrink-0">
           <div className="flex items-center gap-4">
             <button 
               onClick={() => navigate("/connections")}
-              className="sm:hidden text-slate-400 hover:text-white"
+              className="sm:hidden text-slate-400 hover:text-white cursor-pointer"
             >
               ←
             </button>
@@ -100,8 +109,8 @@ const Chat = () => {
               <span className={`absolute bottom-0 right-0 block h-3 w-3 rounded-full ring-2 ring-slate-900 ${isOnline ? "bg-green-500" : "bg-slate-600"}`}></span>
             </div>
 
-            <div className="flex flex-col">
-              <span className="font-bold text-slate-100 tracking-tight">
+            <div className="flex flex-col text-left">
+              <span className="font-bold text-slate-100 tracking-tight leading-tight">
                 {otherUserData?.firstName} {otherUserData?.lastName}
               </span>
               <span className={`text-[10px] font-black uppercase tracking-widest ${isOnline ? "text-green-500" : "text-slate-500"}`}>
@@ -111,8 +120,11 @@ const Chat = () => {
           </div>
         </div>
 
-        {/* Message Area */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6 bg-slate-950/30">
+        {/* Message Area - This is the only part that scrolls */}
+        <div 
+          ref={scrollContainerRef}
+          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-950/30"
+        >
           {chatData?.map((msg, index) => {
             const isMe = msg.senderId === userId;
             return (
@@ -133,14 +145,15 @@ const Chat = () => {
                     </div>
                   </div>
                 </div>
-                <div ref={bottomRef}></div>
               </div>
             );
           })}
+          {/* Dummy div to ensure padding at bottom */}
+          <div className="h-2"></div>
         </div>
 
-        {/* Input Area */}
-        <div className="p-4 bg-slate-900/80 border-t border-slate-800">
+        {/* Input Area - Stays at bottom */}
+        <div className="p-4 bg-slate-900/80 border-t border-slate-800 shrink-0">
           <div className="flex gap-3 items-end max-w-4xl mx-auto">
             <textarea
               className="flex-grow bg-slate-800/50 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-all resize-none max-h-32 custom-scrollbar"
@@ -161,7 +174,7 @@ const Chat = () => {
               </svg>
             </button>
           </div>
-          <p className="text-[9px] text-center text-slate-600 mt-2 font-mono uppercase tracking-[0.2em]">
+          <p className="text-[9px] text-center text-slate-600 mt-2 font-mono uppercase tracking-[0.2em] hidden sm:block">
             Press Enter to Send
           </p>
         </div>

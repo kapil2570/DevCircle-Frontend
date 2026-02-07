@@ -1,43 +1,47 @@
 import React from "react";
 
 const ConnectionRequestCard = ({ request, reviewRequest, openProfile }) => {
+  const { fromUserId } = request;
 
   return (
-    <div className="card bg-base-100 shadow-lg border-2 border-red-100 hover:shadow-xl transition-all duration-300">
-      <div className="card-body p-5">
+    <div className="group bg-slate-900 border border-slate-800 rounded-2xl hover:border-slate-700 transition-all duration-300 overflow-hidden shadow-xl">
+      <div className="p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
 
-          {/* Avatar */}
-          <img
-            src={request.fromUserId.photoUrl}
-            alt={`${request.fromUserId.firstName} ${request.fromUserId.lastName}`}
-            className="h-20 w-20 sm:h-16 sm:w-16 rounded-full object-cover ring-2 ring-primary mx-auto sm:mx-0"
-            onClick={() => openProfile(request.fromUserId)}
-          />
+          {/* Avatar Interaction */}
+          <div className="relative shrink-0 mx-auto sm:mx-0">
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full opacity-0 group-hover:opacity-40 transition-opacity blur-sm"></div>
+            <img
+              src={fromUserId.photoUrl}
+              alt={`${fromUserId.firstName} ${fromUserId.lastName}`}
+              className="relative h-16 w-16 rounded-full object-cover border-2 border-slate-800 cursor-pointer transition-transform active:scale-95"
+              onClick={() => openProfile(fromUserId)}
+            />
+          </div>
 
-          {/* Info */}
+          {/* Info Section */}
           <div className="flex-1 text-center sm:text-left">
-            <p className="text-lg font-semibold text-base-content">
-              {request.fromUserId.firstName} {request.fromUserId.lastName}
-            </p>
-            <p className="mt-1 text-sm text-base-content/60 line-clamp-2">
-              {request.fromUserId.about || "No bio provided"}
+            <h3 className="text-base font-black text-white tracking-tight">
+              {fromUserId.firstName} {fromUserId.lastName}
+            </h3>
+            <p className="mt-1 text-xs text-slate-500 line-clamp-1 italic font-light">
+              "{fromUserId.about || "Interested in collaborating on new projects."}"
             </p>
           </div>
 
-          {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 w-full sm:w-auto">
+          {/* Action Hub */}
+          <div className="flex flex-row gap-2 w-full sm:w-auto justify-center">
             <button
-              className="btn btn-success btn-md w-full sm:w-24 font-bold"
+              className="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest hover:bg-red-950/30 hover:text-red-400 border border-slate-700 hover:border-red-500/30 transition-all cursor-pointer"
+              onClick={() => reviewRequest(request, "rejected")}
+            >
+              Decline
+            </button>
+            <button
+              className="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-900/20 hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               onClick={() => reviewRequest(request, "accepted")}
             >
               Accept
-            </button>
-            <button
-              className="btn btn-outline btn-error btn-md w-full sm:w-24 font-bold"
-              onClick={() => reviewRequest(request, "rejected")}
-            >
-              Reject
             </button>
           </div>
 

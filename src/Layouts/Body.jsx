@@ -68,9 +68,11 @@ const Body = () => {
   }
 
   return (
-    <div className="relative">
+    <div className="flex flex-col min-h-screen bg-slate-950">
       <NavBar />
-      <Outlet />
+      <main className="grow">
+    <Outlet /> 
+  </main>
       <Footer />
     </div>
   );

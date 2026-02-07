@@ -15,11 +15,7 @@ const Feed = () => {
   const getFeed = async () => {
     dispatch(showLoader());
     try {
-      const response = await FetchAPI(
-        `user/feed?limit=${paginationLimit}`,
-        {},
-        "GET",
-      );
+      const response = await FetchAPI(`user/feed?limit=${paginationLimit}`, {}, "GET");
       dispatch(addFeed(response.data));
     } catch (err) {
       console.log(err.message || "Something went wrong");
@@ -34,9 +30,12 @@ const Feed = () => {
   }, []);
 
   return (
-    <div className="relative flex justify-center min-h-[calc(100dvh-120px)] items-center">
+    <div className="relative flex justify-center items-center bg-slate-950 p-4">
+      {/* Background Glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.05)_0%,transparent_70%)] pointer-events-none" />
+
       {feed && feed.length > 0 ? (
-        <div className="bg-red-300 rounded-box max-w-md w-full p-4 flex justify-center">
+        <div className="w-full max-w-md z-10">
           <FeedCards
             user={feed[currCardIndex]}
             currCardIndex={currCardIndex}
@@ -47,16 +46,18 @@ const Feed = () => {
           />
         </div>
       ) : (
-        <div className="flex w-full max-w-xl items-center justify-center rounded-xl p-25 bg-base-200 text-center">
-          <p className="text-2xl font-semibold text-base-content/60">
-            That's it For Now 😉
-          </p>
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/40 p-16 text-center backdrop-blur-xl z-10 my-10">
+          <span className="text-6xl mb-6">☕</span>
+          <h2 className="text-2xl font-black text-white tracking-tight">End of the Feed</h2>
+          <p className="text-slate-500 mt-2 max-w-[250px]">You've seen all available developers for now. Time to build something!</p>
+          <button onClick={getFeed} className="mt-8 text-sm font-bold text-blue-400 hover:text-blue-300 cursor-pointer">Refresh Feed</button>
         </div>
       )}
+
       {isErrorOccurred && (
-        <div className="toast toast-top toast-center mb-12 font-bold">
-          <div className="alert alert-error">
-            <span>Failed to complete the action...</span>
+        <div className="toast toast-top toast-center z-[100]">
+          <div className="alert alert-error rounded-2xl shadow-2xl border border-red-500/50 bg-red-950 text-red-200">
+            <span className="text-xs font-bold uppercase tracking-widest">Action Failed</span>
           </div>
         </div>
       )}

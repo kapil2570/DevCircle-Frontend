@@ -15,12 +15,7 @@ const PasswordUpdate = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const wait = (ms) =>
-    new Promise((resolve) =>
-      setTimeout(() => {
-        resolve();
-      }, ms)
-    );
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const handlePasswordUpdate = async () => {
     dispatch(showLoader());
@@ -29,11 +24,11 @@ const PasswordUpdate = () => {
     try {
       await FetchAPI("profile/updatePassword", userInput, "PATCH");
       dispatch(hideLoader());
-      setSuccessMessage(
-        "Password updated successfully. Redirecting to login..."
-      );
-      await wait(2500);
+      setSuccessMessage("Security credentials updated. Redirecting...");
+      
+      await wait(2000);
       await FetchAPI("logout", {}, "POST");
+      
       dispatch(removeUser());
       dispatch(removeFeed());
       dispatch(removeConnections());
@@ -54,66 +49,89 @@ const PasswordUpdate = () => {
   };
 
   return (
-    <div className="relative">
-      <div className="flex h-[80vh] justify-center items-center">
-        <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
-          <div className="card-body">
-            <div className="flex justify-center">
-              <h2 className="text-2xl font-bold">Change Password</h2>
-            </div>
-            <div>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Current Password</legend>
+    <div className="relative bg-slate-950 flex flex-col items-center py-6 px-4">
+      {/* Background radial glow for a premium feel */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.03)_0%,transparent_70%)] pointer-events-none" />
+
+      <div className="w-full max-w-md z-10">
+        <div className="mb-8 text-center">
+          <h2 className="text-2xl font-black text-white tracking-tight">Update Password</h2>
+          <p className="text-slate-500 text-[10px] uppercase tracking-[0.3em] font-mono mt-1">
+            Secure your developer account
+          </p>
+        </div>
+
+        <div className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl bg-opacity-80 max-h-[60vh]">
+          <div className="p-8">
+            <div className="space-y-5">
+              <div className="space-y-1">
+                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Current Password</label>
                 <input
                   type="password"
-                  className="input"
-                  placeholder="Type here"
                   id="currentPassword"
-                  value={userInput?.currentPassword}
+                  placeholder="••••••••"
+                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-blue-500 outline-none transition-all"
+                  value={userInput?.currentPassword || ""}
                   onChange={handleChange}
                 />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">New Password</legend>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">New Password</label>
                 <input
                   type="password"
-                  className="input"
-                  placeholder="Type here"
                   id="newPassword"
-                  value={userInput?.newPassword}
+                  placeholder="••••••••"
+                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-blue-500 outline-none transition-all"
+                  value={userInput?.newPassword || ""}
                   onChange={handleChange}
                 />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Confirm Password</legend>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Confirm New Password</label>
                 <input
                   type="password"
-                  className="input"
-                  placeholder="Type here"
                   id="confirmPassword"
-                  value={userInput?.confirmPassword}
+                  placeholder="••••••••"
+                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-blue-500 outline-none transition-all"
+                  value={userInput?.confirmPassword || ""}
                   onChange={handleChange}
                 />
-              </fieldset>
+              </div>
             </div>
-            <div className="mt-6">
-              <button
-                className="btn btn-primary btn-block"
-                onClick={handlePasswordUpdate}
-              >
-                Change Password
-              </button>
-            </div>
+
             {errMessage && (
-              <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
-                <span>{errMessage}</span>
+              <div className="mt-6 p-3 rounded-xl border border-red-500/20 bg-red-500/5 text-red-400 text-[11px] font-bold text-center italic">
+                {errMessage}
               </div>
             )}
+
             {successMessage && (
-              <div className="mt-4 flex items-center gap-2 rounded-md border border-green-400/40 bg-green-500/10 px-4 py-2 text-sm text-green-300">
+              <div className="mt-6 p-3 rounded-xl border border-green-500/20 bg-green-500/5 text-green-400 text-[11px] font-bold text-center italic">
                 {successMessage}
               </div>
             )}
+
+            <div className="mt-8">
+              <button
+                className={`w-full py-4 rounded-2xl font-black uppercase tracking-[0.2em] text-xs transition-all shadow-2xl ${
+                  successMessage 
+                  ? "bg-green-600 text-white cursor-default" 
+                  : "bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:brightness-110 active:scale-95 shadow-blue-900/20"
+                }`}
+                onClick={handlePasswordUpdate}
+              >
+                {successMessage ? "Updated ✓" : "Update Credentials"}
+              </button>
+              
+              <button 
+                onClick={() => navigate("/profile")}
+                className="w-full mt-4 text-[9px] font-bold text-slate-500 uppercase tracking-widest hover:text-slate-300 transition-colors"
+              >
+                Cancel and return to profile
+              </button>
+            </div>
           </div>
         </div>
       </div>

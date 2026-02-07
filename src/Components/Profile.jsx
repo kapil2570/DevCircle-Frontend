@@ -117,227 +117,116 @@ const Profile = () => {
   }, [user]);
 
   return (
-    <div className="relative">
-      <div className="flex mt-3 justify-center items-center">
-        <div className="card w-full max-w-md bg-base-100 shadow-sm border-2 border-amber-200">
-          <div className="card-body h-[63vh] sm:h-[68vh] overflow-auto pr-2 custom-scroll">
-            <div className="flex justify-center">
-              <h2 className="text-2xl font-bold">Your Profile</h2>
-            </div>
-            <div className="flex justify-center">
-              <div className="relative group w-32 h-32">
-                {/* Profile image */}
+    <div className="relative bg-slate-950 flex flex-col items-center py-6 px-4">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.03)_0%,transparent_50%)] pointer-events-none" />
+
+      <div className="w-full max-w-3xl z-10">
+        <div className="mb-6 text-center">
+          <h2 className="text-2xl font-black text-white tracking-tight">Profile Settings</h2>
+          <p className="text-slate-500 text-[10px] uppercase tracking-[0.3em] font-mono">Professional Identity</p>
+        </div>
+
+        <div className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl bg-opacity-80">
+          {/* Increased max-height to 65vh to reduce scroll fatigue */}
+          <div className="p-6 sm:p-10 max-h-[40vh] overflow-y-auto custom-scrollbar">
+            
+            <div className="flex flex-col sm:flex-row gap-8 items-center sm:items-start mb-10">
+              {/* Avatar Section */}
+              <div className="relative group w-32 h-32 shrink-0">
+                <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-600 to-amber-500 opacity-20 blur group-hover:opacity-40 transition"></div>
                 <img
-                  src={profileData?.photoUrl || null}
+                  src={profileData?.photoUrl || "https://ui-avatars.com/api/?name=User"}
                   alt="Profile"
-                  className="h-32 w-32 rounded-full object-cover"
+                  className="relative h-32 w-32 rounded-full object-cover border-2 border-slate-800"
                 />
-
-                {/* Hover overlay */}
-                <label className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
-                  {/* Edit icon */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="white"
-                    className="h-6 w-6"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M16.862 3.487a2.25 2.25 0 013.182 3.182L7.5 19.213 3 21l1.787-4.5L16.862 3.487z"
-                    />
+                <label className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-full bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="white" className="h-6 w-6">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
                   </svg>
-
-                  {/* Hidden file input */}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={handlePhotoUpload}
-                  />
+                  <input type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} />
                 </label>
               </div>
-            </div>
-            {errMessage && (
-              <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
-                <span>{errMessage}</span>
-              </div>
-            )}
-            <div className="flex justify-between">
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">First Name</legend>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
-                  value={profileData?.firstName || ""}
-                  id="firstName"
-                  onChange={handleChange}
-                />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Last Name</legend>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
-                  value={profileData?.lastName || ""}
-                  id="lastName"
-                  onChange={handleChange}
-                />
-              </fieldset>
-            </div>
-            <div className="flex justify-between">
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Email ID</legend>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
-                  value={profileData?.emailId || ""}
-                  disabled
-                  // id="emailId"
-                  // onChange={handleChange}
-                />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Password</legend>
-                <input
-                  type="password"
-                  className="input"
-                  placeholder="Type here"
-                  value={profileData?.password || ""}
-                  disabled
-                  // id="password"
-                  // onChange={handleChange}
-                />
-                <span
-                  className="cursor-pointer font-semibold text-primary hover:underline"
-                  onClick={() => navigate("/passwordUpdate")}
-                >
-                  Change Password
-                </span>
-              </fieldset>
-            </div>
-            <div className="flex justify-between">
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Gender</legend>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
-                  value={
-                    profileData?.gender
-                      ? profileData?.gender?.charAt(0).toUpperCase() +
-                        profileData?.gender?.slice(1)
-                      : ""
-                  }
-                  id="gender"
-                  onChange={handleChange}
-                />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Age</legend>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
-                  value={profileData?.age || ""}
-                  id="age"
-                  onChange={handleChange}
-                />
-              </fieldset>
-            </div>
-            <div className="">
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">About</legend>
-                <textarea
-                  type="text"
-                  className="textarea h-24 resize-none"
-                  placeholder="Type here"
-                  value={profileData?.about || ""}
-                  id="about"
-                  onChange={handleChange}
-                />
-              </fieldset>
-            </div>
-            <div className="flex justify-between">
-              <fieldset className="fieldset w-50">
-                <legend className="fieldset-legend">Experience</legend>
-                <textarea
-                  type="text"
-                  className="textarea h-24 resize-none"
-                  placeholder="Type here"
-                  value={profileData?.experience || ""}
-                  id="experience"
-                  onChange={handleChange}
-                />
-              </fieldset>
-              <fieldset className="fieldset w-50">
-                <legend className="fieldset-legend">Career Goals</legend>
-                <textarea
-                  type="text"
-                  className="textarea h-24 resize-none"
-                  placeholder="Type here"
-                  value={profileData?.careerGoals || ""}
-                  id="careerGoals"
-                  onChange={handleChange}
-                />
-              </fieldset>
-            </div>
-            <div className="flex items-center">
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Skills</legend>
-                <div className="join">
-                  <div>
-                    <label className="input validator join-item">
-                      <input
-                        type="text"
-                        placeholder="Type Here"
-                        value={newSkill || ""}
-                        onChange={(e) => setNewSkill(e.target.value)}
-                      />
-                    </label>
-                  </div>
-                  <button
-                    className="btn btn-primary join-item"
-                    onClick={handleSkillAdd}
-                  >
-                    Add
-                  </button>
+
+              {/* Name & Basic Info Grid */}
+              <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">First Name</label>
+                  <input id="firstName" value={profileData?.firstName || ""} onChange={handleChange} className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:border-blue-500 outline-none transition-all" />
                 </div>
-              </fieldset>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Last Name</label>
+                  <input id="lastName" value={profileData?.lastName || ""} onChange={handleChange} className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:border-blue-500 outline-none transition-all" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Gender</label>
+                  <select id="gender" value={profileData?.gender || ""} onChange={handleChange} className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:border-blue-500 outline-none">
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Age</label>
+                  <input id="age" type="number" value={profileData?.age || ""} onChange={handleChange} className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:border-blue-500 outline-none" />
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1">
-              {profileData?.skills &&
-                Array.isArray(profileData.skills) &&
-                profileData.skills.map((skill, index) => {
-                  return (
-                    <Chip
-                      key={index}
-                      skill={skill}
-                      handleSkillRemove={handleSkillRemove}
-                    />
-                  );
-                })}
-            </div>
+
             {errMessage && (
-              <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
-                <span>{errMessage}</span>
+              <div className="mb-6 p-3 rounded-xl border border-red-500/20 bg-red-500/5 text-red-400 text-[11px] font-bold text-center italic">
+                {errMessage}
               </div>
             )}
+
+            <div className="space-y-6">
+              <div className="space-y-1">
+                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">About Me</label>
+                <textarea id="about" value={profileData?.about || ""} onChange={handleChange} className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white h-24 resize-none focus:border-blue-500 outline-none transition-all" placeholder="Professional bio..." />
+              </div>
+
+              {/* Two-column Layout for Text Areas to save vertical space */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Experience</label>
+                  <textarea id="experience" value={profileData?.experience || ""} onChange={handleChange} className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white h-32 resize-none focus:border-blue-500 outline-none" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Career Goals</label>
+                  <textarea id="careerGoals" value={profileData?.careerGoals || ""} onChange={handleChange} className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white h-32 resize-none focus:border-blue-500 outline-none" />
+                </div>
+              </div>
+
+              {/* Skills Section */}
+              <div className="space-y-3 p-4 bg-slate-800/30 rounded-2xl border border-slate-800/50">
+                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Technical Stack</label>
+                <div className="flex gap-2">
+                  <input value={newSkill} onChange={(e) => setNewSkill(e.target.value)} className="flex-grow bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white outline-none focus:border-blue-500" placeholder="Add skill (e.g. Redis)" />
+                  <button onClick={handleSkillAdd} className="px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-lg shadow-blue-900/20 cursor-pointer">Add</button>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {profileData?.skills?.map((skill, index) => (
+                    <Chip key={index} skill={skill} handleSkillRemove={handleSkillRemove} />
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          
-          <div className="mt-6">
+
+          <div className="p-8 bg-slate-900 border-t border-slate-800/50 flex flex-col items-center">
             <button
               onClick={handleUpdate}
-              className={`btn btn-block transition-all duration-300
-      ${isUpdated ? "btn-success scale-101" : "btn-primary"}`}
+              disabled={isUpdated}
+              className={`w-full max-w-sm py-3.5 rounded-2xl font-black uppercase tracking-[0.2em] text-xs transition-all shadow-2xl ${
+                isUpdated 
+                ? "bg-green-600 text-white" 
+                : "bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:brightness-110 active:scale-95 shadow-blue-900/20 cursor-pointer"
+              }`}
             >
-              {isUpdated ? "Updated ✓" : "Update"}
+              {isUpdated ? "Success ✓" : "Submit Changes"}
+            </button>
+            <button onClick={() => navigate("/passwordUpdate")} className="mt-4 text-[9px] font-bold text-slate-500 uppercase tracking-widest hover:text-blue-400 transition-colors cursor-pointer">
+              Update Credentials
             </button>
           </div>
         </div>

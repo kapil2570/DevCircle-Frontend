@@ -1,122 +1,76 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
 const ProfileModal = ({ user, onClose }) => {
   const [isFlipped, setIsFlipped] = useState(false);
 
-  // Lock background scroll
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => (document.body.style.overflow = "auto");
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* BACKDROP */}
-      <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-        onClick={onClose}
-      />
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md" onClick={onClose} />
 
-      {/* MODAL CARD */}
-      <div
-        className="relative z-10 w-105 max-w-[90%]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close button */}
+      <div className="relative z-10 w-full max-w-[400px] h-[550px] perspective" onClick={(e) => e.stopPropagation()}>
+        {/* Close Interaction */}
         <button
           onClick={onClose}
-          className="absolute right-3 top-3 z-20 rounded-full bg-base-200 p-2 hover:bg-base-300"
+          className="absolute -top-12 right-0 sm:-right-12 text-slate-500 hover:text-white transition-colors"
         >
-          ✕
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
 
-        {/* Your existing flip card */}
-        <div className="relative w-full h-130 perspective">
-          <div
-            className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${
-              isFlipped ? "rotate-y-180" : ""
-            }`}
-          >
-            {/* FRONT */}
-            <div className="absolute inset-0 backface-hidden">
-              <div className="card bg-base-100 h-full shadow-xl">
-                <figure>
-                  <img
-                    src={user?.photoUrl}
-                    alt="profile"
-                    className="h-72 w-full object-cover"
-                  />
-                </figure>
-
-                <div className="card-body">
-                  <h2 className="card-title">
-                    {user?.firstName} {user?.lastName}
-                  </h2>
-
-                  {user?.age && user?.gender && (
-                    <p className="text-sm text-base-content/70">
-                      {user?.age},{" "}
-                      {user?.gender.charAt(0).toUpperCase() +
-                        user?.gender.slice(1)}
-                    </p>
-                  )}
-
-                  <p className="line-clamp-2">{user?.about}</p>
-
-                  <button
-                    onClick={() => setIsFlipped(true)}
-                    className="mt-4 w-full rounded-lg bg-base-200 py-2 text-sm font-medium hover:bg-base-300 transition"
-                  >
-                    👁 View More
-                  </button>
-                </div>
+        <div className={`relative w-full h-full transition-all duration-700 transform-style-3d ${isFlipped ? "rotate-y-180" : ""}`}>
+          
+          {/* FRONT */}
+          <div className="absolute inset-0 backface-hidden">
+            <div className="h-full flex flex-col rounded-3xl border border-slate-800 bg-slate-900 overflow-hidden shadow-2xl">
+              <div className="relative h-3/5 w-full">
+                <img src={user?.photoUrl} className="h-full w-full object-cover grayscale-[20%]" alt="profile" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
+              </div>
+              <div className="p-8 flex flex-col flex-grow">
+                <h2 className="text-2xl font-black text-white tracking-tight">{user?.firstName} {user?.lastName}</h2>
+                <p className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mt-1">{user?.age} • {user?.gender}</p>
+                <p className="mt-4 text-slate-400 text-sm italic font-light line-clamp-2 italic">"{user?.about}"</p>
+                
+                <button 
+                  onClick={() => setIsFlipped(true)}
+                  className="mt-auto w-full py-3 rounded-xl bg-slate-800 text-blue-400 text-[10px] font-black uppercase tracking-widest hover:bg-slate-700 transition-all border border-slate-700"
+                >
+                  View Technical Details
+                </button>
               </div>
             </div>
+          </div>
 
-            {/* BACK */}
-            <div className="absolute inset-0 backface-hidden rotate-y-180">
-              <div className="card bg-base-100 h-full shadow-xl">
-                <div className="card-body">
-                  <h3 className="text-lg font-semibold">Skills</h3>
-
-                  <div className="flex flex-wrap gap-2 max-h-11 overflow-y-auto">
-                    {user?.skills?.length > 0 ? (
-                      user?.skills.map((skill) => (
-                        <span key={skill} className="badge badge-outline">
-                          {skill}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-sm text-base-content/60">
-                        No skills listed
-                      </span>
-                    )}
+          {/* BACK */}
+          <div className="absolute inset-0 backface-hidden rotate-y-180">
+            <div className="h-full rounded-3xl border border-slate-800 bg-slate-900 p-8 flex flex-col shadow-2xl overflow-hidden">
+              <button onClick={() => setIsFlipped(false)} className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-6 hover:text-blue-300 transition-colors">← Back to Profile</button>
+              
+              <div className="flex-grow overflow-y-auto custom-scrollbar pr-2 space-y-6">
+                <section>
+                  <h3 className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">Primary Stack</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {user?.skills?.map(skill => (
+                      <span key={skill} className="px-2 py-1 rounded bg-slate-800 text-[10px] text-slate-300 border border-slate-700 uppercase tracking-wider">{skill}</span>
+                    ))}
                   </div>
-
-                  <h3 className="text-lg font-semibold mt-2">About</h3>
-                  <p className="text-sm text-base-content/70 max-h-17 overflow-y-auto pr-1">
-                    {user?.about || "Not provided"}
-                  </p>
-
-                  <h3 className="text-lg font-semibold mt-4">Experience</h3>
-                  <p className="text-sm text-base-content/70 max-h-15 overflow-y-auto">
-                    {user?.experience || "Not provided"}
-                  </p>
-
-                  <h3 className="text-lg font-semibold mt-4">Career Goals</h3>
-                  <p className="text-sm text-base-content/70 max-h-15 overflow-y-auto">
-                    {user?.careerGoals || "Not provided"}
-                  </p>
-
-                  <div className="mt-auto">
-                    <button
-                      className="btn btn-ghost"
-                      onClick={() => setIsFlipped(false)}
-                    >
-                      ← Back
-                    </button>
-                  </div>
-                </div>
+                </section>
+                <section>
+                  <h3 className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">About</h3>
+                  <p className="text-sm text-slate-300 font-light leading-relaxed">{user?.about}</p>
+                </section>
+                <section>
+                  <h3 className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Experience</h3>
+                  <p className="text-sm text-slate-300 font-light leading-relaxed">{user?.experience || "Not provided"}</p>
+                </section>
+                <section>
+                  <h3 className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Goals</h3>
+                  <p className="text-sm text-slate-300 font-light leading-relaxed">{user?.careerGoals || "Not provided"}</p>
+                </section>
               </div>
             </div>
           </div>

@@ -32,82 +32,97 @@ const SignUp = () => {
   };
 
   return (
-    <div className="relative min-h-screen">
-      <div className="flex h-screen justify-center items-center">
-        <div className="card h-fit w-96 bg-base-100 shadow-sm border-2 border-amber-200">
-          <div className="card-body">
-            <div className="flex justify-center">
-              <h2 className="text-2xl font-bold">Register to DevCircle</h2>
-            </div>
-            <div>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">First Name</legend>
+    <div className="relative min-h-[calc(100dvh-64px)] bg-slate-950 flex flex-col items-center justify-center px-4 py-12">
+      {/* Subtle background radial glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.03)_0%,transparent_70%)] pointer-events-none" />
+
+      <div className="w-full max-w-md z-10">
+        <div className="mb-8 text-center">
+          <h2 className="text-3xl font-black text-white tracking-tight">Join DevCircle</h2>
+          <p className="text-slate-500 text-[10px] uppercase tracking-[0.3em] font-mono mt-2">
+            Connect with the global dev community
+          </p>
+        </div>
+
+        <div className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl bg-opacity-80">
+          <div className="p-8">
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">First Name</label>
+                  <input
+                    id="firstName"
+                    type="text"
+                    placeholder="Linus"
+                    className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-blue-500 outline-none transition-all"
+                    value={userData?.firstName || ""}
+                    onChange={handleChange}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Last Name</label>
+                  <input
+                    id="lastName"
+                    type="text"
+                    placeholder="Torvalds"
+                    className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-blue-500 outline-none transition-all"
+                    value={userData?.lastName || ""}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Email Address</label>
                 <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
-                  id="firstName"
-                  value={userData?.firstName}
-                  onChange={handleChange}
-                />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Last Name</legend>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
-                  id="lastName"
-                  value={userData?.lastName}
-                  onChange={handleChange}
-                />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Email ID</legend>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Type here"
                   id="emailId"
-                  value={userData?.emailId}
+                  type="email"
+                  placeholder="dev@circle.com"
+                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-blue-500 outline-none transition-all"
+                  value={userData?.emailId || ""}
                   onChange={handleChange}
                 />
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Password</legend>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Password</label>
                 <input
-                  type="password"
-                  className="input"
-                  placeholder="Type here"
                   id="password"
-                  value={userData?.password}
+                  type="password"
+                  placeholder="••••••••"
+                  className="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-blue-500 outline-none transition-all"
+                  value={userData?.password || ""}
                   onChange={handleChange}
                 />
-              </fieldset>
+              </div>
             </div>
-            <div className="mt-6">
+
+            {errMessage && (
+              <div className="mt-6 p-3 rounded-xl border border-red-500/20 bg-red-500/5 text-red-400 text-[11px] font-bold text-center italic">
+                {errMessage}
+              </div>
+            )}
+
+            <div className="mt-8 space-y-4">
               <button
-                className="btn btn-primary btn-block"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-blue-900/20 hover:brightness-110 active:scale-95 transition-all cursor-pointer"
                 onClick={handleSignUp}
               >
                 Create Account
               </button>
-            </div>
-            <div className="mt-4 text-center text-sm text-base-content/70">
-              Already registered?{" "}
-              <span
-                className="cursor-pointer font-semibold text-primary hover:underline"
-                onClick={() => navigate("/login")}
-              >
-                Login
-              </span>
-            </div>
-            {errMessage && (
-              <div className="mt-4 flex items-center gap-2 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-2 text-sm text-red-300">
-                {/* <span className="font-semibold">Error:</span> */}
-                <span>{errMessage}</span>
+              
+              <div className="text-center">
+                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">
+                  Already a member?{" "}
+                  <button
+                    onClick={() => navigate("/login")}
+                    className="text-blue-400 hover:text-blue-300 transition-colors ml-1 cursor-pointer"
+                  >
+                    Login Now
+                  </button>
+                </p>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </div>

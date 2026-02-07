@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { createSocketConnection, getSocket } from "../Utils/socket";
+import { getSocket } from "../Utils/socket";
 import FetchAPI from "../Helpers/FetchAPI";
 import { showLoader, hideLoader } from "../Utils/uiSlice";
 
@@ -12,7 +12,6 @@ const Chat = () => {
   const params = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const connections = useSelector((store) => store.connections);
   const onlineUsers = useSelector((store) => store.onlineUsers);
   const user = useSelector((store) => store.user);
   const userId = user?._id;
@@ -24,8 +23,6 @@ const Chat = () => {
   useEffect(() => {
     socket.current = getSocket();
     if (!user || !chatId || !socket.current) return;
-
-    // fetchChatData();
 
     socket.current.emit("joinChat", { chatId });
 
@@ -39,9 +36,9 @@ const Chat = () => {
   }, [chatId, user]);
 
   useEffect(() => {
-    if(!user || !chatId) return;
+    if (!user || !chatId) return;
     fetchChatData();
-  }, [user, chatId])
+  }, [user, chatId]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -53,7 +50,7 @@ const Chat = () => {
       const response = await FetchAPI(`chat/${chatId}`, {}, "GET");
       setChatData(response.data?.messages);
       setOtherUserData(
-        response.data?.chat?.participants.find((item) => item._id !== userId),
+        response.data?.chat?.participants.find((item) => item._id !== userId)
       );
     } catch (err) {
       navigate("/connections");
@@ -70,90 +67,103 @@ const Chat = () => {
     setNewMessage("");
   };
 
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+
+  const isOnline = onlineUsers.includes(otherUserData?._id);
+
   return (
-    <div className="flex justify-center items-center w-full h-[75vh] sm:h-[80vh]">
-      <div className="flex flex-col w-full h-full sm:w-3/4 border border-gray-700 rounded-xl overflow-hidden">
-        <div className="flex items-center gap-4 px-4 py-3 bg-base-100 border-b border-base-300 shadow-sm">
-          {/* Avatar */}
-          <div className="relative">
-            <div className="w-12 h-12 rounded-full overflow-hidden ring-2 ring-primary">
+    <div className="flex justify-center items-center w-full bg-slate-950 p-2 sm:p-4">
+      {/* Main Chat Container */}
+      <div className="flex flex-col w-full h-[75vh] max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl">
+        
+        {/* Chat Header */}
+        <div className="flex items-center justify-between px-6 py-4 bg-slate-900/50 border-b border-slate-800 shadow-lg">
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={() => navigate("/connections")}
+              className="sm:hidden text-slate-400 hover:text-white"
+            >
+              ←
+            </button>
+            <div className="relative">
+              <div className={`absolute -inset-0.5 rounded-full blur-sm opacity-30 transition-opacity ${isOnline ? 'bg-green-500' : 'bg-transparent'}`}></div>
               <img
-                alt="Profile Pic"
-                src={otherUserData?.photoUrl}
-                className="w-full h-full object-cover"
+                alt="Profile"
+                src={otherUserData?.photoUrl || "https://ui-avatars.com/api/?name=User"}
+                className="relative w-11 h-11 rounded-full object-cover border border-slate-700"
               />
+              <span className={`absolute bottom-0 right-0 block h-3 w-3 rounded-full ring-2 ring-slate-900 ${isOnline ? "bg-green-500" : "bg-slate-600"}`}></span>
             </div>
 
-            {/* Online dot (optional, for later) */}
-            <span
-              className={`absolute bottom-0 right-0 block h-3 w-3 rounded-full ${onlineUsers.includes(otherUserData?._id) ? "bg-green-500" : "bg-gray-400"} ring-2 ring-base-100`}
-            ></span>
-          </div>
-
-          {/* Name + status */}
-          <div className="flex flex-col gap-1">
-            <span className="font-semibold text-lg leading-tight">
-              {otherUserData?.firstName} {otherUserData?.lastName}
-            </span>
-            <span className="text-sm text-base-content/60">
-              {onlineUsers.includes(otherUserData?._id)
-                ? "Active Now"
-                : "Offline"}
-            </span>
+            <div className="flex flex-col">
+              <span className="font-bold text-slate-100 tracking-tight">
+                {otherUserData?.firstName} {otherUserData?.lastName}
+              </span>
+              <span className={`text-[10px] font-black uppercase tracking-widest ${isOnline ? "text-green-500" : "text-slate-500"}`}>
+                {isOnline ? "Online" : "Offline"}
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto custom-scroll p-4 space-y-1 bg-base-200">
-          {chatData &&
-            Array.isArray(chatData) &&
-            chatData.map((msg, index) => {
-              return msg.senderId === userId ? (
-                <div key={index} className="chat chat-end p-3">
-                  <div className="chat-image avatar">
-                    <div className="w-10 rounded-full">
-                      <img alt="Profile Pic" src={user?.photoUrl} />
+        {/* Message Area */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6 bg-slate-950/30">
+          {chatData?.map((msg, index) => {
+            const isMe = msg.senderId === userId;
+            return (
+              <div key={index} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
+                <div className={`flex items-end gap-2 max-w-[85%] sm:max-w-[70%] ${isMe ? "flex-row-reverse" : "flex-row"}`}>
+                  <img 
+                    src={isMe ? user?.photoUrl : otherUserData?.photoUrl} 
+                    className="w-6 h-6 rounded-full border border-slate-800 mb-1" 
+                    alt="avatar" 
+                  />
+                  <div className="flex flex-col">
+                    <div className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
+                      isMe 
+                      ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-br-none" 
+                      : "bg-slate-800 text-slate-200 rounded-bl-none border border-slate-700"
+                    }`}>
+                      {msg.text}
                     </div>
                   </div>
-                  <div className="chat-header">
-                    {user?.firstName}
-                    {/* <time className="text-xs opacity-50">12:46</time> */}
-                  </div>
-                  <div className="chat-bubble bg-green-200 text-black">
-                    {msg.text}
-                  </div>
-                  {/* <div className="chat-footer opacity-50">Seen at 12:46</div> */}
                 </div>
-              ) : (
-                <div key={index} className="chat chat-start p-3">
-                  <div className="chat-image avatar">
-                    <div className="w-10 rounded-full">
-                      <img alt="Profile Pic" src={otherUserData?.photoUrl} />
-                    </div>
-                  </div>
-                  <div className="chat-header">
-                    {otherUserData?.firstName}
-                    {/* <time className="text-xs opacity-50">12:45</time> */}
-                  </div>
-                  <div className="chat-bubble bg-gray-200 text-black">
-                    {msg.text}
-                  </div>
-                  {/* <div className="chat-footer opacity-50">Delivered</div> */}
-                </div>
-              );
-            })}
+              </div>
+            );
+          })}
           <div ref={bottomRef}></div>
         </div>
-        <div className="flex gap-3 items-center p-4 border-t border-gray-700 bg-base-100">
-          <textarea
-            className="field-sizing-content w-full resize-none rounded-md border p-2"
-            rows="1"
-            placeholder="Type your message here..."
-            value={newMessage}
-            onChange={(e) => setNewMessage(e.target.value)}
-          ></textarea>
-          <button className="btn btn-primary" onClick={sendMessage}>
-            Send
-          </button>
+
+        {/* Input Area */}
+        <div className="p-4 bg-slate-900/80 border-t border-slate-800">
+          <div className="flex gap-3 items-end max-w-4xl mx-auto">
+            <textarea
+              className="flex-grow bg-slate-800/50 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-all resize-none max-h-32 custom-scrollbar"
+              rows="1"
+              placeholder="Write a message..."
+              value={newMessage}
+              onChange={(e) => setNewMessage(e.target.value)}
+              onKeyDown={handleKeyPress}
+            ></textarea>
+            <button 
+              className="p-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all shadow-lg shadow-blue-900/20 active:scale-95 disabled:opacity-50 cursor-pointer"
+              onClick={sendMessage}
+              disabled={!newMessage.trim()}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          <p className="text-[9px] text-center text-slate-600 mt-2 font-mono uppercase tracking-[0.2em]">
+            Press Enter to Send
+          </p>
         </div>
       </div>
     </div>

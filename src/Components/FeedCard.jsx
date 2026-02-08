@@ -53,11 +53,11 @@ const FeedCards = ({
         {/* FRONT SIDE */}
         <div className="absolute inset-0 backface-hidden z-20">
           <div className="h-full flex flex-col rounded-3xl border border-slate-800 bg-slate-900 overflow-hidden shadow-2xl">
-            <div className="relative h-[60%] w-full">
+            <div className="relative h-[60%] w-full bg-slate-950">
               <img
                 src={user?.photoUrl}
                 alt="profile"
-                className="h-full w-full object-cover grayscale-10 hover:grayscale-0 transition-all duration-500"
+                className="h-full w-full object-cover object-top grayscale-10 hover:grayscale-0 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-transparent to-transparent" />
               

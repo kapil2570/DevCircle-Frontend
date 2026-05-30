@@ -39,7 +39,7 @@ const Chat = () => {
     });
 
     socket.current.on("promptSynced", ({ text, updatedBy }) => {
-      if(updatedBy.toString() === user?._id) return;
+      if(updatedBy === user?._id) return;
       setCurrPrompt(text);
     });
 

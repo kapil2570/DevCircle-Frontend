@@ -22,6 +22,7 @@ const Chat = () => {
   const socket = useRef(null);
   const bottomRef = useRef(null);
   const scrollContainerRef = useRef(null); // New ref for the message window
+  const isRemoteUpdate = useRef(false);
 
   useEffect(() => {
     socket.current = getSocket();
@@ -39,7 +40,12 @@ const Chat = () => {
     });
 
     socket.current.on("promptSynced", ({ text, updatedBy }) => {
-      if(updatedBy.toString() === user?._id.toString()) return;
+      console.log(typeof updatedBy, updatedBy);
+console.log(typeof user._id, user._id);
+      console.log(updatedBy, user._id);
+      
+      if(updatedBy == user?._id) return;
+      isRemoteUpdate.current = true;
       setCurrPrompt(text);
     });
 
@@ -72,9 +78,16 @@ const Chat = () => {
   }, [chatData]);
 
   useEffect(() => {
+
+    if(isRemoteUpdate.current) {
+      isRemoteUpdate.current = false;
+      return;
+    }
+
     const timer = setTimeout(() => {
       if(!chatId) return;
-
+      console.log('EMITTING');
+      
       socket.current.emit("promptUpdate", {
         workspaceId: chatId,
         text: currPrompt

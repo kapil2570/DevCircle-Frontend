@@ -37,6 +37,7 @@ const Chat = () => {
 
     socket.current.on("workspaceStateSynced", ( workspaceState ) => {
       setWorkspaceState(workspaceState);
+      setCurrPrompt(workspaceState?.currentDraft?.text);
     });
 
     socket.current.on("promptSynced", ({ text, updatedBy }) => {

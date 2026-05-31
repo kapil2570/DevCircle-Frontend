@@ -85,7 +85,7 @@ console.log(typeof user._id, user._id);
     }
 
     const timer = setTimeout(() => {
-      if(!chatId) return;
+      if(!chatId || !socket.current) return;
       console.log('EMITTING');
       
       socket.current.emit("promptUpdate", {

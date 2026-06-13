@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { getSocket } from "../Utils/socket";
+import { createSocketConnection, getSocket } from "../Utils/socket";
 import FetchAPI from "../Helpers/FetchAPI";
 import { showLoader, hideLoader } from "../Utils/uiSlice";
 
@@ -24,10 +24,26 @@ const Chat = () => {
   const scrollContainerRef = useRef(null); // New ref for the message window
   const isRemoteUpdate = useRef(false);
 
-  useEffect(() => {
-    socket.current = getSocket();
-    if (!user || !chatId || !socket.current) return;
+  let currentSocket = getSocket();
 
+if (!currentSocket && user) {
+   currentSocket = createSocketConnection(user._id);
+}
+
+socket.current = currentSocket;
+
+  useEffect(() => {
+    // socket.current = getSocket();
+    console.log({
+      user,
+      socket: socket.current,
+      chatId
+    });
+    
+    console.log("Outside useeffect");
+    if (!user || !chatId || !socket.current) return;
+    console.log('inside useeffect');
+    
     socket.current.emit("joinChat", { chatId });
     socket.current.emit("joinAIWorkspace", { workspaceId: chatId });
 

@@ -1,13 +1,15 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-
-
+/* =========================================
+   3D FLIP UTILITIES (DO NOT TOUCH)
+   ========================================= */
 .perspective {
   perspective: 1200px;
 }
 
-.transform-style-preserve-3d {
+.transform-style-preserve-3d,
+.transform-style-3d {
   transform-style: preserve-3d;
 }
 
@@ -15,35 +17,106 @@
   transform: rotateY(180deg);
 }
 
-.transform-style-3d {
-    transform-style: preserve-3d;
-  }
-
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-/* Smooth dark scrollbar */
-.custom-scroll::-webkit-scrollbar {
+/* =========================================
+   PREMIUM LIGHT SCROLLBAR
+   ========================================= */
+.custom-scrollbar::-webkit-scrollbar {
   width: 6px;
+  height: 6px; /* Added for horizontal scrolling in code blocks */
 }
 
-.custom-scroll::-webkit-scrollbar-track {
+.custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.custom-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3); /* Soft slate-400 */
   border-radius: 10px;
+  transition: background 0.3s ease;
 }
 
-.custom-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5); /* Subtle indigo highlight on hover */
 }
 
-/* Firefox */
-.custom-scroll {
+/* Firefox Support */
+.custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.2) transparent;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+/* =========================================
+   MARKDOWN & TABLE STYLING
+   ========================================= */
+.markdown-container table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden; /* Ensures rounded corners clip the border */
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+.markdown-container th {
+  background-color: #f8fafc; /* slate-50 */
+  color: #334155; /* slate-700 */
+  font-weight: 800;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.markdown-container td {
+  border-bottom: 1px solid #f1f5f9; /* slate-100 */
+  padding: 0.875rem 1rem;
+  color: #475569; /* slate-600 */
+  font-size: 0.875rem;
+}
+
+.markdown-container tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-container tr:nth-child(even) {
+  background-color: #f8fafc; /* slate-50 */
+}
+
+.markdown-container tr:hover td {
+  background-color: #f1f5f9; /* slate-100 */
+}
+
+.markdown-container del {
+  color: #94a3b8; /* slate-400 */
+  text-decoration-color: #ef4444; /* rose-500 strike */
+}
+
+.markdown-container ul {
+  padding-left: 1.5em;
+  list-style-type: disc;
+}
+
+.markdown-container ol {
+  padding-left: 1.5em;
+  list-style-type: decimal;
+}
+
+/* Make inline code snippets pop */
+.markdown-container p code,
+.markdown-container li code {
+  background-color: #f1f5f9;
+  color: #4f46e5; /* indigo-600 */
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.85em;
+  font-family: monospace;
+  border: 1px solid #e2e8f0;
 }

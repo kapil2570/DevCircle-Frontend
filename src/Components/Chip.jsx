@@ -2,13 +2,13 @@ import React from "react";
 
 const Chip = ({ skill, handleSkillRemove }) => {
   return (
-    <div className="group relative w-fit flex items-center rounded-lg bg-slate-800 border border-slate-700 text-slate-300 py-1 pl-3 pr-8 text-[11px] font-black uppercase tracking-wider shadow-md hover:border-blue-500/50 transition-all duration-300">
+    <div className="group relative w-fit flex items-center rounded-xl bg-white border border-slate-200/80 text-slate-700 py-1.5 pl-3.5 pr-8 text-[11px] font-bold uppercase tracking-widest shadow-sm hover:border-indigo-200 hover:shadow transition-all duration-300 ring-1 ring-slate-900/5 cursor-default">
       {skill}
 
       <button
         type="button"
         onClick={() => handleSkillRemove(skill)}
-        className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-md p-1 text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-all active:scale-90 cursor-pointer"
+        className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-lg p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all active:scale-90 cursor-pointer"
         aria-label={`Remove ${skill}`}
       >
         <svg

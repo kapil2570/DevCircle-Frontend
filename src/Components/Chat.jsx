@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { createSocketConnection, getSocket } from "../Utils/socket";
 import FetchAPI from "../Helpers/FetchAPI";
 import { showLoader, hideLoader } from "../Utils/uiSlice";
+import MarkdownRenderer from "../Helpers/MarkdownRenderer";
 
 const Chat = () => {
   const [chatData, setChatData] = useState([]);
@@ -21,28 +22,19 @@ const Chat = () => {
 
   const socket = useRef(null);
   const bottomRef = useRef(null);
-  const scrollContainerRef = useRef(null); // New ref for the message window
+  const scrollContainerRef = useRef(null); 
   const isRemoteUpdate = useRef(false);
 
   let currentSocket = getSocket();
 
-if (!currentSocket && user) {
-   currentSocket = createSocketConnection(user._id);
-}
+  if (!currentSocket && user) {
+    currentSocket = createSocketConnection(user._id);
+  }
 
-socket.current = currentSocket;
+  socket.current = currentSocket;
 
   useEffect(() => {
-    // socket.current = getSocket();
-    console.log({
-      user,
-      socket: socket.current,
-      chatId
-    });
-    
-    console.log("Outside useeffect");
     if (!user || !chatId || !socket.current) return;
-    console.log('inside useeffect');
     
     socket.current.emit("joinChat", { chatId });
     socket.current.emit("joinAIWorkspace", { workspaceId: chatId });
@@ -57,10 +49,6 @@ socket.current = currentSocket;
     });
 
     socket.current.on("promptSynced", ({ text, updatedBy }) => {
-      console.log(typeof updatedBy, updatedBy);
-console.log(typeof user._id, user._id);
-      console.log(updatedBy, user._id);
-      
       if(updatedBy == user?._id) return;
       isRemoteUpdate.current = true;
       setCurrPrompt(text);
@@ -71,11 +59,16 @@ console.log(typeof user._id, user._id);
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
     });
 
+    socket.current.on("responseGenerated", ({ message }) => {
+      setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
+    });
+
     return () => {
       socket.current.off("messageReceived");
       socket.current.off("workspaceStateSynced");
       socket.current.off("promptSynced");
       socket.current.off("promptFinalized");
+      socket.current.off("responseGenerated");
     };
   }, [chatId, user]);
 
@@ -84,7 +77,6 @@ console.log(typeof user._id, user._id);
     fetchChatData();
   }, [user, chatId]);
 
-  // FIXED: TARGETED SCROLL
   useEffect(() => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({
@@ -139,7 +131,8 @@ console.log(typeof user._id, user._id);
 
   const submitPrompt = () => {
     if (!socket.current || !currPrompt.trim()) return;
-    socket.current.emit("submitPrompt", { workspaceId: chatId, currPrompt });
+    console.log(currPrompt);
+    socket.current.emit("submitPrompt", { workspaceId: chatId, prompt: currPrompt });
   }
 
   const handleKeyPress = (e) => {
@@ -149,65 +142,79 @@ console.log(typeof user._id, user._id);
     }
   };
 
+  const handleWorkspaceKeyPress = (e) => {
+    if(e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      submitPrompt();
+    }
+  }
+
   const isOnline = onlineUsers.includes(otherUserData?._id);
 
   return (
-    // min-h-screen container with flex-col to handle mobile browser toolbars
-    <div className="flex flex-row gap-4 justify-between items-center w-full bg-slate-950 p-2 sm:p-4 overflow-hidden">
+    <div className="relative flex-1 w-full h-full flex flex-col lg:flex-row gap-5 p-4 md:p-6 overflow-y-auto lg:overflow-hidden font-sans selection:bg-indigo-500/30">
       
-      {/* Main Chat Container - overflow-hidden is key here */}
-      <div className="flex flex-9 flex-col h-[75vh] max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl">
+      {/* 🎨 LIGHT PREMIUM BACKGROUND */}
+      <div className="absolute inset-0 z-0 pointer-events-none fixed">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-200/40 to-purple-100/40 blur-[120px]" />
+        <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-blue-200/40 to-cyan-100/40 blur-[120px]" />
+      </div>
+      
+      {/* 💬 LEFT PANEL: USER CHAT */}
+      {/* FIXED: Ensures min-h-0 so the inner scroll container actually scrolls on desktop */}
+      <div className="relative z-10 flex flex-col w-full lg:flex-1 max-w-4xl mx-auto h-[65vh] lg:h-full bg-white/70 backdrop-blur-2xl border border-slate-200/80 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden shrink-0 lg:min-h-0">
         
-        {/* Chat Header - Stays at top because it's outside the scrollable div */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900/50 border-b border-slate-800 shadow-lg shrink-0">
+        {/* Chat Header */}
+        <div className="flex items-center justify-between px-6 py-4 bg-white/60 backdrop-blur-xl border-b border-slate-200/60 shadow-sm shrink-0 z-10">
           <div className="flex items-center gap-4">
             <button 
               onClick={() => navigate("/connections")}
-              className="sm:hidden text-slate-400 hover:text-white cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition-colors cursor-pointer"
             >
-              ←
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" /></svg>
             </button>
-            <div className="relative">
-              <div className={`absolute -inset-0.5 rounded-full blur-sm opacity-30 transition-opacity ${isOnline ? 'bg-green-500' : 'bg-transparent'}`}></div>
+            <div className="relative group cursor-pointer">
+              <div className={`absolute -inset-1 rounded-full blur-sm opacity-40 transition-opacity ${isOnline ? 'bg-emerald-400' : 'bg-transparent'}`}></div>
               <img
                 alt="Profile"
                 src={otherUserData?.photoUrl || "https://ui-avatars.com/api/?name=User"}
-                className="relative w-11 h-11 rounded-full object-cover border border-slate-700"
+                className="relative w-11 h-11 rounded-full object-cover ring-2 ring-white shadow-sm"
               />
-              <span className={`absolute bottom-0 right-0 block h-3 w-3 rounded-full ring-2 ring-slate-900 ${isOnline ? "bg-green-500" : "bg-slate-600"}`}></span>
+              <span className={`absolute bottom-0 right-0 block h-3 w-3 rounded-full ring-2 ring-white ${isOnline ? "bg-emerald-500" : "bg-slate-400"}`}></span>
             </div>
 
             <div className="flex flex-col text-left">
-              <span className="font-bold text-slate-100 tracking-tight leading-tight">
+              <span className="font-bold text-slate-900 tracking-tight leading-tight">
                 {otherUserData?.firstName} {otherUserData?.lastName}
               </span>
-              <span className={`text-[10px] font-black uppercase tracking-widest ${isOnline ? "text-green-500" : "text-slate-500"}`}>
+              <span className={`text-[10px] font-bold uppercase tracking-widest ${isOnline ? "text-emerald-500" : "text-slate-400"}`}>
                 {isOnline ? "Online" : "Offline"}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Message Area - This is the only part that scrolls */}
+        {/* Message Area */}
         <div 
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-950/30"
+          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40"
         >
           {chatData?.map((msg, index) => {
             const isMe = msg.senderId === userId;
             return (
               <div key={index} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
-                <div className={`flex items-end gap-2 max-w-[85%] sm:max-w-[70%] ${isMe ? "flex-row-reverse" : "flex-row"}`}>
+                <div className={`flex items-end gap-2.5 max-w-[85%] sm:max-w-[75%] ${isMe ? "flex-row-reverse" : "flex-row"}`}>
                   <img 
                     src={isMe ? user?.photoUrl : otherUserData?.photoUrl} 
-                    className="w-6 h-6 rounded-full border border-slate-800 mb-1" 
+                    className="w-7 h-7 rounded-full ring-2 ring-white shadow-sm mb-1 object-cover" 
                     alt="avatar" 
                   />
-                  <div className="flex flex-col">
-                    <div className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
+                  <div className="flex flex-col min-w-0">
+                    <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm break-words ${
                       isMe 
-                      ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-br-none" 
-                      : "bg-slate-800 text-slate-200 rounded-bl-none border border-slate-700"
+                      ? "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-br-sm ring-1 ring-inset ring-white/20" 
+                      : "bg-white text-slate-800 rounded-bl-sm border border-slate-200/80"
                     }`}>
                       {msg.text}
                     </div>
@@ -216,15 +223,14 @@ console.log(typeof user._id, user._id);
               </div>
             );
           })}
-          {/* Dummy div to ensure padding at bottom */}
           <div className="h-2"></div>
         </div>
 
-        {/* Input Area - Stays at bottom */}
-        <div className="p-4 bg-slate-900/80 border-t border-slate-800 shrink-0">
-          <div className="flex gap-3 items-end max-w-4xl mx-auto">
+        {/* Input Area */}
+        <div className="p-4 sm:p-5 bg-white/60 backdrop-blur-xl border-t border-slate-200/60 shrink-0">
+          <div className="flex gap-3 items-end max-w-4xl mx-auto relative group">
             <textarea
-              className="grow bg-slate-800/50 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-all resize-none max-h-32 custom-scrollbar"
+              className="grow bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all resize-none max-h-32 custom-scrollbar font-medium placeholder:text-slate-400 shadow-sm hover:border-slate-300"
               rows="1"
               placeholder="Write a message..."
               value={newMessage}
@@ -232,102 +238,114 @@ console.log(typeof user._id, user._id);
               onKeyDown={handleKeyPress}
             ></textarea>
             <button 
-              className="p-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all shadow-lg shadow-blue-900/20 active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="p-3.5 bg-gradient-to-b from-slate-800 to-slate-900 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(15,23,42,0.3)] ring-1 ring-inset ring-white/10 hover:from-slate-700 hover:to-slate-800 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
               onClick={sendMessage}
               disabled={!newMessage.trim()}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="translate-x-[-1px] translate-y-[1px]">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
             </button>
           </div>
-          <p className="text-[9px] text-center text-slate-600 mt-2 font-mono uppercase tracking-[0.2em] hidden sm:block">
+          <p className="text-[10px] text-center text-slate-400 mt-2.5 font-bold uppercase tracking-widest hidden sm:block">
             Press Enter to Send
           </p>
         </div>
       </div>
 
-      <div className="flex flex-3 flex-col h-[75vh] max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl">
+      {/* 🤖 RIGHT PANEL: AI WORKSPACE */}
+      {/* FIXED: Ensures min-h-0 so the inner scroll container actually scrolls on desktop */}
+      <div className="relative z-10 flex flex-col w-full lg:flex-1 max-w-4xl mx-auto h-[65vh] lg:h-full bg-white/70 backdrop-blur-2xl border border-slate-200/80 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden shrink-0 lg:min-h-0">
         
-        {/* Chat Header - Stays at top because it's outside the scrollable div */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900/50 border-b border-slate-800 shadow-lg shrink-0">
+        {/* Workspace Header */}
+        <div className="flex items-center justify-between px-6 py-4 bg-white/60 backdrop-blur-xl border-b border-slate-200/60 shadow-sm shrink-0 z-10">
           <div className="flex items-center gap-4">
-            <div className="relative">
-              <img
-                alt="Profile"
-                src={"https://ui-avatars.com/api/?name=User"}
-                className="relative w-11 h-11 rounded-full object-cover border border-slate-700"
-              />
+            <div className="relative flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-b from-indigo-500 to-indigo-600 text-white shadow-md ring-2 ring-white">
+              <span className="text-xl">⚡</span>
+              <span className="absolute bottom-0 right-0 block h-3 w-3 rounded-full ring-2 ring-white bg-emerald-500"></span>
             </div>
 
             <div className="flex flex-col text-left">
-              <span className="font-bold text-slate-100 tracking-tight leading-tight">
-                DevCrewAI
+              <span className="font-black text-slate-900 tracking-tight leading-tight">
+                DevCrew<span className="text-indigo-600">AI</span>
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">
+                Workspace Active
               </span>
             </div>
           </div>
         </div>
 
-        {/* Message Area - This is the only part that scrolls */}
+        {/* Workspace Area */}
         <div 
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-950/30"
+          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40"
         >
           {workspaceState?.messages?.map((msg, index) => {
             const isUs = msg.senderRole === "user";
             return (
               <div key={index} className={`flex ${isUs ? "justify-end" : "justify-start"}`}>
-                <div className={`flex items-end gap-2 max-w-[85%] sm:max-w-[70%] ${isMe ? "flex-row-reverse" : "flex-row"}`}>
-                  <img 
-                    src={isUs ? user?.photoUrl : ""} 
-                    className="w-6 h-6 rounded-full border border-slate-800 mb-1" 
-                    alt="avatar" 
-                  />
-                  <div className="flex flex-col">
-                    <div className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
+                <div className={`flex items-end gap-2.5 max-w-[90%] sm:max-w-[80%] ${isUs ? "flex-row-reverse" : "flex-row"}`}>
+                  <div className="shrink-0 mb-1">
+                    {isUs ? (
+                      <img 
+                        src={user?.photoUrl} 
+                        className="w-7 h-7 rounded-full ring-2 ring-white shadow-sm object-cover" 
+                        alt="avatar" 
+                      />
+                    ) : (
+                      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-b from-slate-800 to-slate-900 text-white text-[10px] ring-2 ring-white shadow-sm">
+                        ⚡
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-col min-w-0 max-w-full">
+                    <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm overflow-x-auto custom-scrollbar ${
                       isUs 
-                      ? "bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-br-none" 
-                      : "bg-slate-800 text-slate-200 rounded-bl-none border border-slate-700"
+                      ? "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-br-sm ring-1 ring-inset ring-white/20" 
+                      : "bg-white text-slate-800 rounded-bl-sm border border-slate-200/80"
                     }`}>
-                      {msg.content}
+                      <div className="prose prose-sm max-w-full prose-pre:bg-slate-900 prose-pre:text-slate-100 prose-code:text-indigo-600 prose-pre:overflow-x-auto custom-scrollbar">
+                        <MarkdownRenderer markdownContent={msg.content} />
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             );
           })}
-          {/* Dummy div to ensure padding at bottom */}
           <div className="h-2"></div>
         </div>
 
-        {/* Input Area - Stays at bottom */}
-        <div className="p-4 bg-slate-900/80 border-t border-slate-800 shrink-0">
-          <div className="flex gap-3 items-end max-w-4xl mx-auto">
+        {/* Workspace Input Area */}
+        <div className="p-4 sm:p-5 bg-white/60 backdrop-blur-xl border-t border-slate-200/60 shrink-0">
+          <div className="flex gap-3 items-end max-w-4xl mx-auto relative group">
             <textarea
-              className="grow bg-slate-800/50 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-all resize-none max-h-32 custom-scrollbar"
+              className="grow bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all resize-none max-h-32 custom-scrollbar font-medium placeholder:text-slate-400 shadow-sm hover:border-slate-300"
               rows="1"
-              placeholder="Write a message..."
+              placeholder="Prompt the workspace..."
               value={currPrompt}
               onChange={(e) => setCurrPrompt(e.target.value)}
-              onKeyDown={handleKeyPress}
+              onKeyDown={handleWorkspaceKeyPress}
             ></textarea>
             <button 
-              className="p-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all shadow-lg shadow-blue-900/20 active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="p-3.5 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(79,70,229,0.4)] ring-1 ring-inset ring-white/20 hover:from-indigo-600 hover:to-indigo-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
               onClick={submitPrompt}
               disabled={!currPrompt?.trim()}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="translate-x-[-1px] translate-y-[1px]">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
             </button>
           </div>
-          <p className="text-[9px] text-center text-slate-600 mt-2 font-mono uppercase tracking-[0.2em] hidden sm:block">
-            Press Enter to Send
+          <p className="text-[10px] text-center text-slate-400 mt-2.5 font-bold uppercase tracking-widest hidden sm:block">
+            Press Enter to Prompt AI
           </p>
         </div>
       </div>
+
     </div>
   );
 };

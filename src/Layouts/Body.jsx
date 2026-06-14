@@ -68,12 +68,23 @@ const Body = () => {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-950">
-      <NavBar />
-      <main className="grow">
-    <Outlet /> 
-  </main>
-      <Footer />
+    <div className="flex flex-col h-[100dvh] bg-[#f8fafc] font-sans text-slate-900 selection:bg-indigo-500/30 overflow-hidden">
+      
+      <div className="shrink-0 z-50">
+        <NavBar />
+      </div>
+      
+      {/* FIXED: Added `min-h-0` and `overflow-hidden`. 
+          This strictly forces the main content area to respect the 100dvh 
+          boundaries and stops the double-scroll bug permanently. */}
+      <main className="flex-1 relative z-0 flex flex-col min-h-0 overflow-hidden">
+        <Outlet /> 
+      </main>
+      
+      <div className="shrink-0 z-40">
+        <Footer />
+      </div>
+      
     </div>
   );
 };

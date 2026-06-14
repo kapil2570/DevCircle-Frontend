@@ -11,7 +11,9 @@ const Chat = () => {
   const [workspaceState, setWorkspaceState] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const [currPrompt, setCurrPrompt] = useState(workspaceState?.currentDraft?.text);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [otherUserData, setOtherUserData] = useState({});
+  const [errorMessage, setErrorMessage] = useState(null);
   const params = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -57,11 +59,20 @@ const Chat = () => {
     socket.current.on("promptFinalized", ({ message }) => {
       setCurrPrompt("");
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
+      setIsGenerating(true);
     });
 
     socket.current.on("responseGenerated", ({ message }) => {
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
+      setIsGenerating(false);
     });
+
+    socket.current.on("workspaceError", (err) => {
+      setErrorMessage(err.message);
+      setTimeout(() => {
+        setErrorMessage(null);
+      }, 3000);
+    })
 
     return () => {
       socket.current.off("messageReceived");
@@ -254,6 +265,7 @@ const Chat = () => {
         </div>
       </div>
 
+
       {/* 🤖 RIGHT PANEL: AI WORKSPACE */}
       {/* FIXED: Ensures min-h-0 so the inner scroll container actually scrolls on desktop */}
       <div className="relative z-10 flex flex-col w-full lg:flex-1 max-w-4xl mx-auto h-[65vh] lg:h-full bg-white/70 backdrop-blur-2xl border border-slate-200/80 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden shrink-0 lg:min-h-0">
@@ -328,11 +340,12 @@ const Chat = () => {
               value={currPrompt}
               onChange={(e) => setCurrPrompt(e.target.value)}
               onKeyDown={handleWorkspaceKeyPress}
+              disabled={isGenerating}
             ></textarea>
             <button 
               className="p-3.5 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(79,70,229,0.4)] ring-1 ring-inset ring-white/20 hover:from-indigo-600 hover:to-indigo-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
               onClick={submitPrompt}
-              disabled={!currPrompt?.trim()}
+              disabled={!currPrompt?.trim() || isGenerating}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="translate-x-[-1px] translate-y-[1px]">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -345,6 +358,20 @@ const Chat = () => {
           </p>
         </div>
       </div>
+
+      {(errorMessage) && (
+        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[100] pointer-events-none w-full max-w-sm px-4">
+          <div className={`alert rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] px-6 py-4 flex items-center gap-3 ring-1 backdrop-blur-xl border-rose-200 bg-rose-50/95 text-rose-600 ring-rose-500/10`}>
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-rose-400`}></span>
+              <span className={`relative inline-flex rounded-full h-2 w-2 bg-rose-500`}></span>
+            </span>
+            <span className="text-[10px] font-black uppercase tracking-widest leading-none">
+              {errorMessage}
+            </span>
+          </div>
+        </div>
+      )}
 
     </div>
   );

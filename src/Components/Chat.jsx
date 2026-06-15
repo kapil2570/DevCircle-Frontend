@@ -11,7 +11,9 @@ const Chat = () => {
   const [workspaceState, setWorkspaceState] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const [currPrompt, setCurrPrompt] = useState(workspaceState?.currentDraft?.text);
-  const [isGenerating, setIsGenerating] = useState(false);
+  const [isPromptDisabled, setIsPromptDisabled] = useState(false);
+  const [isEditOrApprove, setIsEditOrApprove] = useState(null);
+  const [isEditApproveDisabled, setIsEditApproveDisabled] = useState(null);
   const [otherUserData, setOtherUserData] = useState({});
   const [errorMessage, setErrorMessage] = useState(null);
   const params = useParams();
@@ -25,6 +27,7 @@ const Chat = () => {
   const socket = useRef(null);
   const bottomRef = useRef(null);
   const scrollContainerRef = useRef(null); 
+  const workspaceScrollContainerRef = useRef(null); 
   const isRemoteUpdate = useRef(false);
 
   let currentSocket = getSocket();
@@ -34,6 +37,11 @@ const Chat = () => {
   }
 
   socket.current = currentSocket;
+
+  useEffect(() => {
+    console.log(isEditOrApprove);
+    console.log(isEditApproveDisabled);
+  }, [isEditOrApprove, isEditApproveDisabled])
 
   useEffect(() => {
     if (!user || !chatId || !socket.current) return;
@@ -48,7 +56,19 @@ const Chat = () => {
     socket.current.on("workspaceStateSynced", ( workspaceState ) => {
       setWorkspaceState(workspaceState);
       setCurrPrompt(workspaceState?.currentDraft?.text);
+      setIsPromptDisabled((!workspaceState?.currentEditor && !workspaceState?.editRequester) || workspaceState?.currentEditor !== userId);
+      console.log(workspaceState);
+      
+      setIsEditOrApprove(workspaceState?.currentEditor === userId && workspaceState?.editRequester ? "approve" : "edit");
+      setIsEditApproveDisabled((workspaceState?.currentEditor === userId && !workspaceState?.editRequester) || workspaceState?.editRequester === userId);
     });
+
+    socket.current.on("editControlTransferred", ({ currentEditor, editRequester }) => {
+      setIsPromptDisabled((!currentEditor && !editRequester) || currentEditor !== userId);
+      setIsEditOrApprove(currentEditor === userId && editRequester ? "approve" : "edit");
+      setIsEditApproveDisabled((currentEditor === userId && !editRequester) || editRequester === userId);
+      
+    })
 
     socket.current.on("promptSynced", ({ text, updatedBy }) => {
       if(updatedBy == user?._id) return;
@@ -59,12 +79,13 @@ const Chat = () => {
     socket.current.on("promptFinalized", ({ message }) => {
       setCurrPrompt("");
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
-      setIsGenerating(true);
+      setIsPromptDisabled(true);
     });
+
 
     socket.current.on("responseGenerated", ({ message }) => {
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
-      setIsGenerating(false);
+      setIsPromptDisabled(false);
     });
 
     socket.current.on("workspaceError", (err) => {
@@ -77,9 +98,11 @@ const Chat = () => {
     return () => {
       socket.current.off("messageReceived");
       socket.current.off("workspaceStateSynced");
+      socket.current.off("editControlTransferred");
       socket.current.off("promptSynced");
       socket.current.off("promptFinalized");
       socket.current.off("responseGenerated");
+      socket.current.off("workspaceError");
     };
   }, [chatId, user]);
 
@@ -96,6 +119,15 @@ const Chat = () => {
       });
     }
   }, [chatData]);
+
+  useEffect(() => {
+    if(workspaceScrollContainerRef.current) {
+      workspaceScrollContainerRef.current.scrollTo({
+        top: workspaceScrollContainerRef.current.scrollHeight,
+        behavior: "smooth"
+      });
+    }
+  }, [workspaceState]);
 
   useEffect(() => {
 
@@ -140,11 +172,16 @@ const Chat = () => {
     setNewMessage("");
   };
 
+  const handleEditOrApprove = () => {
+    if(!socket.current) return;
+    socket.current.emit("editControlActivity", { workspaceId: chatId });
+  }
+
   const submitPrompt = () => {
     if (!socket.current || !currPrompt.trim()) return;
     console.log(currPrompt);
     socket.current.emit("submitPrompt", { workspaceId: chatId, prompt: currPrompt });
-  }
+  };
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -158,7 +195,7 @@ const Chat = () => {
       e.preventDefault();
       submitPrompt();
     }
-  }
+  };
 
   const isOnline = onlineUsers.includes(otherUserData?._id);
 
@@ -173,7 +210,6 @@ const Chat = () => {
       </div>
       
       {/* 💬 LEFT PANEL: USER CHAT */}
-      {/* FIXED: Ensures min-h-0 so the inner scroll container actually scrolls on desktop */}
       <div className="relative z-10 flex flex-col w-full lg:flex-1 max-w-4xl mx-auto h-[65vh] lg:h-full bg-white/70 backdrop-blur-2xl border border-slate-200/80 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden shrink-0 lg:min-h-0">
         
         {/* Chat Header */}
@@ -209,32 +245,55 @@ const Chat = () => {
         {/* Message Area */}
         <div 
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40"
+          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40 relative"
         >
-          {chatData?.map((msg, index) => {
-            const isMe = msg.senderId === userId;
-            return (
-              <div key={index} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
-                <div className={`flex items-end gap-2.5 max-w-[85%] sm:max-w-[75%] ${isMe ? "flex-row-reverse" : "flex-row"}`}>
-                  <img 
-                    src={isMe ? user?.photoUrl : otherUserData?.photoUrl} 
-                    className="w-7 h-7 rounded-full ring-2 ring-white shadow-sm mb-1 object-cover" 
-                    alt="avatar" 
-                  />
-                  <div className="flex flex-col min-w-0">
-                    <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm break-words ${
-                      isMe 
-                      ? "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-br-sm ring-1 ring-inset ring-white/20" 
-                      : "bg-white text-slate-800 rounded-bl-sm border border-slate-200/80"
-                    }`}>
-                      {msg.text}
+          {chatData && chatData.length > 0 ? (
+            <>
+              {chatData.map((msg, index) => {
+                const isMe = msg.senderId === userId;
+                return (
+                  <div key={index} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
+                    <div className={`flex items-end gap-2.5 max-w-[85%] sm:max-w-[75%] ${isMe ? "flex-row-reverse" : "flex-row"}`}>
+                      <img 
+                        src={isMe ? user?.photoUrl : otherUserData?.photoUrl} 
+                        className="w-7 h-7 rounded-full ring-2 ring-white shadow-sm mb-1 object-cover" 
+                        alt="avatar" 
+                      />
+                      <div className="flex flex-col min-w-0">
+                        <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm break-words ${
+                          isMe 
+                          ? "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-br-sm ring-1 ring-inset ring-white/20" 
+                          : "bg-white text-slate-800 rounded-bl-sm border border-slate-200/80"
+                        }`}>
+                          {msg.text}
+                        </div>
+                      </div>
                     </div>
                   </div>
+                );
+              })}
+              <div className="h-2"></div>
+            </>
+          ) : (
+            /* Premium Empty State for Chat */
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 animate-in fade-in duration-700">
+              <div className="relative w-24 h-24 mb-6">
+                <div className="absolute inset-0 bg-slate-200 rounded-full animate-pulse opacity-50"></div>
+                <img 
+                  src={otherUserData?.photoUrl || "https://ui-avatars.com/api/?name=User"} 
+                  className="relative w-full h-full rounded-full object-cover ring-4 ring-white shadow-[0_8px_30px_rgb(0,0,0,0.12)]" 
+                  alt="avatar" 
+                />
+                <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-2 shadow-sm ring-1 ring-slate-900/5">
+                  <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
                 </div>
               </div>
-            );
-          })}
-          <div className="h-2"></div>
+              <h3 className="text-xl font-black text-slate-900 tracking-tight">Say Hello</h3>
+              <p className="text-sm font-medium text-slate-500 mt-2 max-w-[260px] leading-relaxed">
+                This is the beginning of your conversation with {otherUserData?.firstName}. Start networking!
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Input Area */}
@@ -265,9 +324,7 @@ const Chat = () => {
         </div>
       </div>
 
-
       {/* 🤖 RIGHT PANEL: AI WORKSPACE */}
-      {/* FIXED: Ensures min-h-0 so the inner scroll container actually scrolls on desktop */}
       <div className="relative z-10 flex flex-col w-full lg:flex-1 max-w-4xl mx-auto h-[65vh] lg:h-full bg-white/70 backdrop-blur-2xl border border-slate-200/80 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden shrink-0 lg:min-h-0">
         
         {/* Workspace Header */}
@@ -291,43 +348,59 @@ const Chat = () => {
 
         {/* Workspace Area */}
         <div 
-          ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40"
+          ref={workspaceScrollContainerRef}
+          className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40 relative"
         >
-          {workspaceState?.messages?.map((msg, index) => {
-            const isUs = msg.senderRole === "user";
-            return (
-              <div key={index} className={`flex ${isUs ? "justify-end" : "justify-start"}`}>
-                <div className={`flex items-end gap-2.5 max-w-[90%] sm:max-w-[80%] ${isUs ? "flex-row-reverse" : "flex-row"}`}>
-                  <div className="shrink-0 mb-1">
-                    {isUs ? (
-                      <img 
-                        src={user?.photoUrl} 
-                        className="w-7 h-7 rounded-full ring-2 ring-white shadow-sm object-cover" 
-                        alt="avatar" 
-                      />
-                    ) : (
-                      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-b from-slate-800 to-slate-900 text-white text-[10px] ring-2 ring-white shadow-sm">
-                        ⚡
+          {workspaceState?.messages && workspaceState.messages.length > 0 ? (
+            <>
+              {workspaceState.messages.map((msg, index) => {
+                const isUs = msg.senderRole === "user";
+                return (
+                  <div key={index} className={`flex ${isUs ? "justify-end" : "justify-start"}`}>
+                    <div className={`flex items-end gap-2.5 max-w-[90%] sm:max-w-[80%] ${isUs ? "flex-row-reverse" : "flex-row"}`}>
+                      <div className="shrink-0 mb-1">
+                        {isUs ? (
+                          <img 
+                            src={user?.photoUrl} 
+                            className="w-7 h-7 rounded-full ring-2 ring-white shadow-sm object-cover" 
+                            alt="avatar" 
+                          />
+                        ) : (
+                          <div className="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-b from-slate-800 to-slate-900 text-white text-[10px] ring-2 ring-white shadow-sm">
+                            ⚡
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                  <div className="flex flex-col min-w-0 max-w-full">
-                    <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm overflow-x-auto custom-scrollbar ${
-                      isUs 
-                      ? "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-br-sm ring-1 ring-inset ring-white/20" 
-                      : "bg-white text-slate-800 rounded-bl-sm border border-slate-200/80"
-                    }`}>
-                      <div className="prose prose-sm max-w-full prose-pre:bg-slate-900 prose-pre:text-slate-100 prose-code:text-indigo-600 prose-pre:overflow-x-auto custom-scrollbar">
-                        <MarkdownRenderer markdownContent={msg.content} />
+                      <div className="flex flex-col min-w-0 max-w-full">
+                        <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm overflow-x-auto custom-scrollbar ${
+                          isUs 
+                          ? "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-br-sm ring-1 ring-inset ring-white/20" 
+                          : "bg-white text-slate-800 rounded-bl-sm border border-slate-200/80"
+                        }`}>
+                          <div className="prose prose-sm max-w-full prose-pre:bg-slate-900 prose-pre:text-slate-100 prose-code:text-indigo-600 prose-pre:overflow-x-auto custom-scrollbar">
+                            <MarkdownRenderer markdownContent={msg.content} />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                );
+              })}
+              <div className="h-2"></div>
+            </>
+          ) : (
+            /* Premium Empty State for Workspace */
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 animate-in fade-in duration-700">
+              <div className="relative w-24 h-24 mb-6 rounded-[2rem] bg-gradient-to-br from-indigo-50 to-white flex items-center justify-center border border-indigo-100 shadow-[0_8px_30px_rgb(0,0,0,0.08)] ring-1 ring-black/5 group-hover:scale-105 transition-transform">
+                <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 to-purple-500/10 rounded-[2rem] blur-xl"></div>
+                <span className="relative text-4xl drop-shadow-sm">⚡</span>
               </div>
-            );
-          })}
-          <div className="h-2"></div>
+              <h3 className="text-xl font-black text-slate-900 tracking-tight">Workspace Ready</h3>
+              <p className="text-sm font-medium text-slate-500 mt-2 max-w-[280px] leading-relaxed">
+                Prompt DevCrewAI to generate code, review architecture, or brainstorm ideas together.
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Workspace Input Area */}
@@ -340,12 +413,38 @@ const Chat = () => {
               value={currPrompt}
               onChange={(e) => setCurrPrompt(e.target.value)}
               onKeyDown={handleWorkspaceKeyPress}
-              disabled={isGenerating}
+              disabled={isPromptDisabled}
             ></textarea>
+            {
+              isEditOrApprove === "approve" ? (
+                <button 
+  className="p-3.5 bg-gradient-to-b from-emerald-500 to-emerald-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(16,185,129,0.4)] ring-1 ring-inset ring-white/20 hover:from-emerald-600 hover:to-emerald-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
+  onClick={handleEditOrApprove}
+  disabled={isEditApproveDisabled}
+  title="Approve"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+</button>
+              ) : (
+                <button 
+  className="p-3.5 bg-gradient-to-b from-slate-700 to-slate-800 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(30,41,59,0.4)] ring-1 ring-inset ring-white/20 hover:from-slate-800 hover:to-slate-900 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
+  onClick={handleEditOrApprove}
+  disabled={isEditApproveDisabled}
+  title="Edit"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 20h9"></path>
+    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+  </svg>
+</button>
+              )
+            }
             <button 
               className="p-3.5 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(79,70,229,0.4)] ring-1 ring-inset ring-white/20 hover:from-indigo-600 hover:to-indigo-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
               onClick={submitPrompt}
-              disabled={!currPrompt?.trim() || isGenerating}
+              disabled={!currPrompt?.trim() || isPromptDisabled}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="translate-x-[-1px] translate-y-[1px]">
                 <line x1="22" y1="2" x2="11" y2="13"></line>

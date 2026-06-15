@@ -38,10 +38,6 @@ const Chat = () => {
 
   socket.current = currentSocket;
 
-  useEffect(() => {
-    console.log(isEditOrApprove);
-    console.log(isEditApproveDisabled);
-  }, [isEditOrApprove, isEditApproveDisabled])
 
   useEffect(() => {
     if (!user || !chatId || !socket.current) return;
@@ -57,7 +53,6 @@ const Chat = () => {
       setWorkspaceState(workspaceState);
       setCurrPrompt(workspaceState?.currentDraft?.text);
       setIsPromptDisabled((!workspaceState?.currentEditor && !workspaceState?.editRequester) || workspaceState?.currentEditor !== userId);
-      console.log(workspaceState);
       
       setIsEditOrApprove(workspaceState?.currentEditor === userId && workspaceState?.editRequester ? "approve" : "edit");
       setIsEditApproveDisabled((workspaceState?.currentEditor === userId && !workspaceState?.editRequester) || workspaceState?.editRequester === userId);
@@ -138,7 +133,6 @@ const Chat = () => {
 
     const timer = setTimeout(() => {
       if(!chatId || !socket.current) return;
-      console.log('EMITTING');
       
       socket.current.emit("promptUpdate", {
         workspaceId: chatId,
@@ -179,7 +173,6 @@ const Chat = () => {
 
   const submitPrompt = () => {
     if (!socket.current || !currPrompt.trim()) return;
-    console.log(currPrompt);
     socket.current.emit("submitPrompt", { workspaceId: chatId, prompt: currPrompt });
   };
 

@@ -355,7 +355,7 @@ const Chat = () => {
                       <div className="shrink-0 mb-1">
                         {isUs ? (
                           <img 
-                            src={user?.photoUrl} 
+                            src={msg.senderId === userId ? user?.photoUrl : otherUserData?.photoUrl} 
                             className="w-7 h-7 rounded-full ring-2 ring-white shadow-sm object-cover" 
                             alt="avatar" 
                           />

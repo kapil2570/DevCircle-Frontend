@@ -59,10 +59,11 @@ const Chat = () => {
     });
 
     socket.current.on("editControlTransferred", ({ currentEditor, editRequester }) => {
+      console.log("here you go: ", (!currentEditor && !editRequester) || currentEditor !== userId);
+      
       setIsPromptDisabled((!currentEditor && !editRequester) || currentEditor !== userId);
       setIsEditOrApprove(currentEditor === userId && editRequester ? "approve" : "edit");
       setIsEditApproveDisabled((currentEditor === userId && !editRequester) || editRequester === userId);
-      
     })
 
     socket.current.on("promptSynced", ({ text, updatedBy }) => {
@@ -74,13 +75,13 @@ const Chat = () => {
     socket.current.on("promptFinalized", ({ message }) => {
       setCurrPrompt("");
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
-      setIsPromptDisabled(true);
+      // setIsPromptDisabled(true);
     });
 
 
     socket.current.on("responseGenerated", ({ message }) => {
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
-      setIsPromptDisabled(false);
+      // setIsPromptDisabled(false);
     });
 
     socket.current.on("workspaceError", (err) => {

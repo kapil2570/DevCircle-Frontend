@@ -38,7 +38,6 @@ const Chat = () => {
 
   socket.current = currentSocket;
 
-
   useEffect(() => {
     if (!user || !chatId || !socket.current) return;
     
@@ -59,8 +58,6 @@ const Chat = () => {
     });
 
     socket.current.on("editControlTransferred", ({ currentEditor, editRequester }) => {
-      console.log("here you go: ", (!currentEditor && !editRequester) || currentEditor !== userId);
-      
       setIsPromptDisabled((!currentEditor && !editRequester) || currentEditor !== userId);
       setIsEditOrApprove(currentEditor === userId && editRequester ? "approve" : "edit");
       setIsEditApproveDisabled((currentEditor === userId && !editRequester) || editRequester === userId);
@@ -75,13 +72,10 @@ const Chat = () => {
     socket.current.on("promptFinalized", ({ message }) => {
       setCurrPrompt("");
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
-      // setIsPromptDisabled(true);
     });
-
 
     socket.current.on("responseGenerated", ({ message }) => {
       setWorkspaceState((prev) => ({...prev, messages: [...prev.messages, message]}));
-      // setIsPromptDisabled(false);
     });
 
     socket.current.on("workspaceError", (err) => {
@@ -126,7 +120,6 @@ const Chat = () => {
   }, [workspaceState]);
 
   useEffect(() => {
-
     if(isRemoteUpdate.current) {
       isRemoteUpdate.current = false;
       return;
@@ -134,7 +127,6 @@ const Chat = () => {
 
     const timer = setTimeout(() => {
       if(!chatId || !socket.current) return;
-      
       socket.current.emit("promptUpdate", {
         workspaceId: chatId,
         text: currPrompt
@@ -196,17 +188,14 @@ const Chat = () => {
   return (
     <div className="relative flex-1 w-full h-full flex flex-col lg:flex-row gap-5 p-4 md:p-6 overflow-y-auto lg:overflow-hidden font-sans selection:bg-indigo-500/30">
       
-      {/* 🎨 LIGHT PREMIUM BACKGROUND */}
       <div className="absolute inset-0 z-0 pointer-events-none fixed">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-200/40 to-purple-100/40 blur-[120px]" />
         <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-blue-200/40 to-cyan-100/40 blur-[120px]" />
       </div>
       
-      {/* 💬 LEFT PANEL: USER CHAT */}
       <div className="relative z-10 flex flex-col w-full lg:flex-1 max-w-4xl mx-auto h-[65vh] lg:h-full bg-white/70 backdrop-blur-2xl border border-slate-200/80 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden shrink-0 lg:min-h-0">
         
-        {/* Chat Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-white/60 backdrop-blur-xl border-b border-slate-200/60 shadow-sm shrink-0 z-10">
           <div className="flex items-center gap-4">
             <button 
@@ -236,7 +225,6 @@ const Chat = () => {
           </div>
         </div>
 
-        {/* Message Area */}
         <div 
           ref={scrollContainerRef}
           className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40 relative"
@@ -269,7 +257,6 @@ const Chat = () => {
               <div className="h-2"></div>
             </>
           ) : (
-            /* Premium Empty State for Chat */
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 animate-in fade-in duration-700">
               <div className="relative w-24 h-24 mb-6">
                 <div className="absolute inset-0 bg-slate-200 rounded-full animate-pulse opacity-50"></div>
@@ -290,7 +277,6 @@ const Chat = () => {
           )}
         </div>
 
-        {/* Input Area */}
         <div className="p-4 sm:p-5 bg-white/60 backdrop-blur-xl border-t border-slate-200/60 shrink-0">
           <div className="flex gap-3 items-end max-w-4xl mx-auto relative group">
             <textarea
@@ -318,10 +304,8 @@ const Chat = () => {
         </div>
       </div>
 
-      {/* 🤖 RIGHT PANEL: AI WORKSPACE */}
       <div className="relative z-10 flex flex-col w-full lg:flex-1 max-w-4xl mx-auto h-[65vh] lg:h-full bg-white/70 backdrop-blur-2xl border border-slate-200/80 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden shrink-0 lg:min-h-0">
         
-        {/* Workspace Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-white/60 backdrop-blur-xl border-b border-slate-200/60 shadow-sm shrink-0 z-10">
           <div className="flex items-center gap-4">
             <div className="relative flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-b from-indigo-500 to-indigo-600 text-white shadow-md ring-2 ring-white">
@@ -340,7 +324,6 @@ const Chat = () => {
           </div>
         </div>
 
-        {/* Workspace Area */}
         <div 
           ref={workspaceScrollContainerRef}
           className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6 bg-slate-50/40 relative"
@@ -383,7 +366,6 @@ const Chat = () => {
               <div className="h-2"></div>
             </>
           ) : (
-            /* Premium Empty State for Workspace */
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 animate-in fade-in duration-700">
               <div className="relative w-24 h-24 mb-6 rounded-[2rem] bg-gradient-to-br from-indigo-50 to-white flex items-center justify-center border border-indigo-100 shadow-[0_8px_30px_rgb(0,0,0,0.08)] ring-1 ring-black/5 group-hover:scale-105 transition-transform">
                 <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 to-purple-500/10 rounded-[2rem] blur-xl"></div>
@@ -397,9 +379,43 @@ const Chat = () => {
           )}
         </div>
 
-        {/* Workspace Input Area */}
         <div className="p-4 sm:p-5 bg-white/60 backdrop-blur-xl border-t border-slate-200/60 shrink-0">
           <div className="flex gap-3 items-end max-w-4xl mx-auto relative group">
+            
+            {isEditOrApprove === "approve" && (
+              <div className="absolute bottom-full left-0 w-full pb-4 z-20 animate-in slide-in-from-bottom-2 fade-in duration-300">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-amber-200/60 shadow-[0_20px_40px_-10px_rgba(245,158,11,0.15)] ring-1 ring-amber-500/10">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-b from-amber-400 to-amber-500 text-white shadow-md ring-2 ring-white shrink-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="drop-shadow-sm">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-sm font-black text-slate-900 tracking-tight">
+                        {otherUserData?.firstName || "Your partner"} requested edit access
+                      </p>
+                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">
+                        Review draft before approving
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-end w-full sm:w-auto shrink-0">
+                    <button
+                      onClick={handleEditOrApprove}
+                      className="px-5 py-2.5 bg-gradient-to-b from-emerald-500 to-emerald-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(16,185,129,0.4)] ring-1 ring-inset ring-white/20 hover:from-emerald-600 hover:to-emerald-700 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 font-bold text-xs"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      Approve Edit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
             <textarea
               className="grow bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all resize-none max-h-32 custom-scrollbar font-medium placeholder:text-slate-400 shadow-sm hover:border-slate-300"
               rows="1"
@@ -409,32 +425,32 @@ const Chat = () => {
               onKeyDown={handleWorkspaceKeyPress}
               disabled={isPromptDisabled}
             ></textarea>
-            {
-              isEditOrApprove === "approve" ? (
-                <button 
-  className="p-3.5 bg-gradient-to-b from-emerald-500 to-emerald-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(16,185,129,0.4)] ring-1 ring-inset ring-white/20 hover:from-emerald-600 hover:to-emerald-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
-  onClick={handleEditOrApprove}
-  disabled={isEditApproveDisabled}
-  title="Approve"
->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="20 6 9 17 4 12"></polyline>
-  </svg>
-</button>
-              ) : (
-                <button 
-  className="p-3.5 bg-gradient-to-b from-slate-700 to-slate-800 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(30,41,59,0.4)] ring-1 ring-inset ring-white/20 hover:from-slate-800 hover:to-slate-900 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
-  onClick={handleEditOrApprove}
-  disabled={isEditApproveDisabled}
-  title="Edit"
->
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 20h9"></path>
-    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-  </svg>
-</button>
-              )
-            }
+
+            {isEditOrApprove === "approve" ? (
+              <button 
+                className="p-3.5 bg-gradient-to-b from-emerald-500 to-emerald-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(16,185,129,0.4)] ring-1 ring-inset ring-white/20 hover:from-emerald-600 hover:to-emerald-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
+                onClick={handleEditOrApprove}
+                disabled={isEditApproveDisabled}
+                title="Approve"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            ) : (
+              <button 
+                className="p-3.5 bg-gradient-to-b from-slate-700 to-slate-800 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(30,41,59,0.4)] ring-1 ring-inset ring-white/20 hover:from-slate-800 hover:to-slate-900 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
+                onClick={handleEditOrApprove}
+                disabled={isEditApproveDisabled}
+                title="Edit"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
+            )}
+
             <button 
               className="p-3.5 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white rounded-xl transition-all shadow-[0_8px_20px_-6px_rgba(79,70,229,0.4)] ring-1 ring-inset ring-white/20 hover:from-indigo-600 hover:to-indigo-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0"
               onClick={submitPrompt}

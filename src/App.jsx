@@ -14,6 +14,7 @@ import { hideLoader, showLoader } from "./Utils/uiSlice";
 import Chat from "./Components/Chat";
 import AssessmentPrompt from "./Components/AssessmentPrompt";
 import Assessment from "./Components/Assessment";
+import Report from "./Components/Report";
 
 function App() {
   const loader = useSelector((store) => store.ui.loader);
@@ -48,6 +49,7 @@ function App() {
           <Route path="/chat/:chatId" element={<Chat />} />
           <Route path="/assessment" element={<AssessmentPrompt />} />
           <Route path="/assessment/:assessmentId" element={<Assessment />} />
+          <Route path="/assessment/report/:assessmentId" element={<Report />} />
         </Route>
       </Routes>
     </div>

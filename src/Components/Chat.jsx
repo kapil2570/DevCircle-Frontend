@@ -145,6 +145,7 @@ const Chat = () => {
         response.data?.chat?.participants.find((item) => item._id !== userId)
       );
     } catch (err) {
+      console.error(err);
       navigate("/connections");
     }
     dispatch(hideLoader());

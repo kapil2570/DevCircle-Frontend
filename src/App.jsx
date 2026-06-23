@@ -12,6 +12,8 @@ import Loader from "./Components/Loader";
 import { useEffect } from "react";
 import { hideLoader, showLoader } from "./Utils/uiSlice";
 import Chat from "./Components/Chat";
+import AssessmentPrompt from "./Components/AssessmentPrompt";
+import Assessment from "./Components/Assessment";
 
 function App() {
   const loader = useSelector((store) => store.ui.loader);
@@ -44,6 +46,8 @@ function App() {
           <Route path="/connections" element={<ConnectionsandRequets />} />
           <Route path="/passwordUpdate" element={<PasswordUpdate />} />
           <Route path="/chat/:chatId" element={<Chat />} />
+          <Route path="/assessment" element={<AssessmentPrompt />} />
+          <Route path="/assessment/:assessmentId" element={<Assessment />} />
         </Route>
       </Routes>
     </div>

@@ -107,6 +107,12 @@ const NavBar = () => {
                   Network & Chat
                 </Link>
               </li>
+              <li>
+                <Link to="/assessment" className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                  <svg className="w-4 h-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                  Assessment
+                </Link>
+              </li>
               
               <div className="my-1.5 mx-2 h-px bg-slate-100"></div>
               

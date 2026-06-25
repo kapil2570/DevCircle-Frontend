@@ -15,6 +15,7 @@ import Chat from "./Components/Chat";
 import AssessmentPrompt from "./Components/AssessmentPrompt";
 import Assessment from "./Components/Assessment";
 import Report from "./Components/Report";
+import Dashboard from "./Components/Dashboard";
 
 function App() {
   const loader = useSelector((store) => store.ui.loader);
@@ -50,6 +51,7 @@ function App() {
           <Route path="/assessment" element={<AssessmentPrompt />} />
           <Route path="/assessment/:assessmentId" element={<Assessment />} />
           <Route path="/assessment/report/:assessmentId" element={<Report />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Route>
       </Routes>
     </div>

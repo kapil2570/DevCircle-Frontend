@@ -32,8 +32,6 @@ const NavBar = () => {
     <nav className="navbar sticky top-0 z-[100] border-b border-slate-200/80 bg-white/90 px-4 sm:px-8 backdrop-blur-2xl shadow-[0_8px_30px_-4px_rgba(15,23,42,0.08)] font-sans selection:bg-indigo-500/30 transition-all">
       <div className="flex-1">
         <Link to="/" className="group flex items-center gap-3.5 transition-opacity hover:opacity-90 cursor-pointer">
-          
-          {/* Branded Logo Container */}
           <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-b from-indigo-500 to-indigo-600 text-white shadow-md ring-1 ring-black/5 overflow-hidden shrink-0">
             <span className="absolute font-bold text-lg">⚡</span>
             <img
@@ -44,7 +42,6 @@ const NavBar = () => {
             />
           </div>
 
-          {/* Brand Text */}
           <div className="flex flex-col leading-none">
             <h1 className="text-xl font-black tracking-tight text-slate-900">
               Dev<span className="text-indigo-600">Circle</span>
@@ -57,7 +54,6 @@ const NavBar = () => {
         </Link>
       </div>
 
-      {/* User Actions */}
       {user && (
         <div className="flex items-center gap-4">
           <div className="hidden sm:flex flex-col text-right mr-2">
@@ -90,6 +86,12 @@ const NavBar = () => {
               </div>
 
               <li>
+                <Link to="/dashboard" className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                  <svg className="w-4 h-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                  Dashboard
+                </Link>
+              </li>
+              <li>
                 <Link to="/" className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
                   <svg className="w-4 h-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                   Developer Feed
@@ -109,7 +111,7 @@ const NavBar = () => {
               </li>
               <li>
                 <Link to="/assessment" className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
-                  <svg className="w-4 h-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                  <svg className="w-4 h-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
                   Assessment
                 </Link>
               </li>

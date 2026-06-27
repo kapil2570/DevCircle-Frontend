@@ -1,47 +1,33 @@
-\#
-```{=html}
 <p align="center">
-```
-`<img src="/public/images/DevCircle_Logo.png" width="180">`{=html}
-```{=html}
+  <img src="DevCircle Logo.png" alt="DevCircle Logo" width="180">
 </p>
-```
-```{=html}
-<h1 align="center">
-```
-DevCircle
-```{=html}
-</h1>
-```
-```{=html}
-<p align="center">
-```
-`<strong>`{=html}AI‑Powered Developer Collaboration
-Platform`</strong>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-`<i>`{=html}Connect • Collaborate • Learn`</i>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-[![Live
-Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://www.devcircle.co.in)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev)
-[![Node](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js)](https://nodejs.org)
-[![MongoDB](https://img.shields.io/badge/MongoDB-13AA52?style=for-the-badge&logo=mongodb)](https://mongodb.com)
-[![Socket.IO](https://img.shields.io/badge/Socket.IO-RealTime-black?style=for-the-badge&logo=socketdotio)](https://socket.io)
 
-```{=html}
+<h1 align="center">DevCircle</h1>
+
+<p align="center">
+  <strong>AI-Powered Developer Collaboration Platform</strong>
 </p>
-```
-**🌐 Live:** https://www.devcircle.co.in
+
+<p align="center">
+  Connect • Collaborate • Learn
+</p>
+
+<p align="center">
+  <a href="https://www.devcircle.co.in">
+    <img src="https://img.shields.io/badge/Live-Demo-success?style=for-the-badge">
+  </a>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react">
+  <img src="https://img.shields.io/badge/Redux_Toolkit-593D88?style=for-the-badge&logo=redux">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js">
+  <img src="https://img.shields.io/badge/Express-black?style=for-the-badge&logo=express">
+  <img src="https://img.shields.io/badge/MongoDB-13AA52?style=for-the-badge&logo=mongodb">
+  <img src="https://img.shields.io/badge/Socket.IO-black?style=for-the-badge&logo=socketdotio">
+  <img src="https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google">
+</p>
+
+<p align="center">
+🌐 <a href="https://www.devcircle.co.in"><strong>www.devcircle.co.in</strong></a>
+</p>
 
 ------------------------------------------------------------------------
 

@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="/public/images/DevCircle_Logo.png" alt="DevCircle Logo" width="220" style="border-radius:50%;>
+  <img src="/public/images/DevCircle_Logo.png" alt="DevCircle Logo" width="240">
 </p>
 
-<h1 align="center">DevCircle</h1>
+<h1 align="center">
+  DevCircle
+</h1>
 
 <p align="center">
   <strong>AI-Powered Developer Collaboration Platform</strong>
@@ -13,20 +15,35 @@
 </p>
 
 <p align="center">
-  <a href="https://www.devcircle.co.in">
-    <img src="https://img.shields.io/badge/Live-Demo-success?style=for-the-badge">
-  </a>
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react">
-  <img src="https://img.shields.io/badge/Redux_Toolkit-593D88?style=for-the-badge&logo=redux">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js">
-  <img src="https://img.shields.io/badge/Express-black?style=for-the-badge&logo=express">
-  <img src="https://img.shields.io/badge/MongoDB-13AA52?style=for-the-badge&logo=mongodb">
-  <img src="https://img.shields.io/badge/Socket.IO-black?style=for-the-badge&logo=socketdotio">
-  <img src="https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google">
+
+<a href="https://www.devcircle.co.in">
+  <img src="https://img.shields.io/badge/🌐%20Live%20Demo-www.devcircle.co.in-0A66C2?style=for-the-badge" />
+</a>
+
 </p>
 
 <p align="center">
-🌐 <a href="https://www.devcircle.co.in"><strong>www.devcircle.co.in</strong></a>
+
+<a href="https://react.dev">
+<img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white"/>
+</a>
+
+<img src="https://img.shields.io/badge/Redux%20Toolkit-593D88?style=for-the-badge&logo=redux&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Express-black?style=for-the-badge&logo=express"/>
+
+<img src="https://img.shields.io/badge/MongoDB-13AA52?style=for-the-badge&logo=mongodb&logoColor=white"/>
+
+<br>
+
+<img src="https://img.shields.io/badge/Socket.IO-black?style=for-the-badge&logo=socketdotio"/>
+
+<img src="https://img.shields.io/badge/Google%20Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white"/>
+
 </p>
 
 ------------------------------------------------------------------------

@@ -65,15 +65,16 @@ const NavBar = () => {
             <div
               tabIndex={0}
               role="button"
-              className="btn btn-ghost btn-circle avatar border border-slate-200/80 hover:border-indigo-500/30 hover:bg-indigo-50/50 transition-all ring-2 ring-transparent focus:ring-indigo-500/20 shadow-sm"
+              className="btn btn-ghost rounded-full flex items-center gap-1.5 pl-1 pr-3 border border-slate-200/80 hover:border-indigo-500/30 hover:bg-indigo-50/50 transition-all ring-2 ring-transparent focus:ring-indigo-500/20 shadow-sm h-auto py-1"
             >
-              <div className="w-10 rounded-full bg-slate-100 p-0.5">
+              <div className="w-10 h-10 rounded-full bg-slate-100 p-0.5">
                 <img 
                   alt="User profile" 
                   className="rounded-full object-cover h-full w-full"
                   src={user?.photoUrl || "https://ui-avatars.com/api/?name=" + user.firstName + "&background=6366f1&color=fff"} 
                 />
               </div>
+              <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </div>
             
             <ul

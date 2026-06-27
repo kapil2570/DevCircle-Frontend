@@ -36,7 +36,7 @@ const NavBar = () => {
             <span className="absolute font-bold text-lg">⚡</span>
             <img
               className="relative h-full w-full object-cover z-10"
-              src="/images/DevCircle Logo.png"
+              src="/images/DevCircle_Logo.png"
               alt="Logo"
               onError={(e) => e.target.style.display = 'none'} 
             />

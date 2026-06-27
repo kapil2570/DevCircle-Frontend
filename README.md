@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="DevCircle Logo.png" alt="DevCircle Logo" width="180">
+  <img src="/public/images/DevCircle_Logo.png" alt="DevCircle Logo" width="180">
 </p>
 
 <h1 align="center">DevCircle</h1>

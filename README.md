@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/public/images/DevCircle_Logo.png" alt="DevCircle Logo" width="180">
+  <img src="/public/images/DevCircle_Logo.png" alt="DevCircle Logo" width="220" style="border-radius:50%;>
 </p>
 
 <h1 align="center">DevCircle</h1>

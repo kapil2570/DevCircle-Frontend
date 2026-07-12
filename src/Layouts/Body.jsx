@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import NavBar from "../Components/NavBar";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Navigate, Outlet, useNavigate } from "react-router-dom";
 import Footer from "../Components/Footer";
 import FetchAPI from "../Helpers/FetchAPI";
 import { addUser } from "../Utils/userSlice";
@@ -10,11 +10,11 @@ import { setOnlineUsers, userOffline, userOnline } from "../Utils/onlineUsersSli
 import Loader from "../Components/Loader";
 
 const Body = () => {
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const user = useSelector((store) => store.user);
   const onlineUsers = useSelector((store) => store.onlineUsers);
+
 
   useEffect(() => {
     if(!user) return;
@@ -44,7 +44,6 @@ const Body = () => {
       socket.off("userOnline");
       socket.off("userOffline");
     }
-
   }, [user])
 
   useEffect(() => {
@@ -64,19 +63,15 @@ const Body = () => {
   };
 
   if(!user) {
-    return <Loader />
+    return <Loader />;
   }
 
   return (
     <div className="flex flex-col h-[100dvh] bg-[#f8fafc] font-sans text-slate-900 selection:bg-indigo-500/30 overflow-hidden">
-      
       <div className="shrink-0 z-50">
         <NavBar />
       </div>
       
-      {/* FIXED: Added `min-h-0` and `overflow-hidden`. 
-          This strictly forces the main content area to respect the 100dvh 
-          boundaries and stops the double-scroll bug permanently. */}
       <main className="flex-1 relative z-0 flex flex-col min-h-0 overflow-hidden">
         <Outlet /> 
       </main>
@@ -84,7 +79,6 @@ const Body = () => {
       <div className="shrink-0 z-40">
         <Footer />
       </div>
-      
     </div>
   );
 };

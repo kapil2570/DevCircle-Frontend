@@ -16,7 +16,7 @@ const ConnectionCard = ({ user, handleMessage, openProfile }) => {
       <div className="p-4 sm:p-5">
         <div className="flex items-start gap-4">
           
-          {/* Profile Image Section */}
+          
           <div className="relative shrink-0">
             <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blur-md pointer-events-none"></div>
             <img
@@ -27,7 +27,7 @@ const ConnectionCard = ({ user, handleMessage, openProfile }) => {
             />
           </div>
 
-          {/* Content Body */}
+          
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -45,7 +45,7 @@ const ConnectionCard = ({ user, handleMessage, openProfile }) => {
                 </p>
               </div>
 
-              {/* Minimalist Message Trigger */}
+              
               <button
                 className="shrink-0 p-3 rounded-xl bg-white text-slate-400 border border-slate-200/80 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all shadow-sm active:scale-[0.98] cursor-pointer group/btn"
                 title="Open Conversation"
@@ -55,7 +55,7 @@ const ConnectionCard = ({ user, handleMessage, openProfile }) => {
               </button>
             </div>
 
-            {/* Tech Stack Preview */}
+            
             {skills?.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {skills.slice(0, 4).map((skill) => (

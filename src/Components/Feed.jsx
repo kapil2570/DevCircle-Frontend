@@ -32,7 +32,7 @@ const Feed = () => {
   return (
     <div className="relative flex-1 w-full h-full flex flex-col justify-center items-center p-4 md:p-8 overflow-hidden">
       
-      {/* 🎨 LIGHT PREMIUM BACKGROUND */}
+      
       <div className="absolute inset-0 z-0 pointer-events-none fixed">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-200/40 to-purple-100/40 blur-[120px]" />
@@ -76,7 +76,7 @@ const Feed = () => {
         </div>
       )}
 
-      {/* Elegant Error Toast */}
+      
       {isErrorOccurred && (
         <div className="toast toast-top toast-center z-[100] mt-16 sm:mt-4 pointer-events-none">
           <div className="alert alert-error rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-rose-200 bg-rose-50/95 backdrop-blur-xl text-rose-600 flex items-center gap-3 px-6 py-4 ring-1 ring-rose-500/10">

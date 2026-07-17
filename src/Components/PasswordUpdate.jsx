@@ -53,7 +53,7 @@ const PasswordUpdate = () => {
        Added overflow-y-auto to the container so it scrolls internally if needed. */
     <div className="relative flex-1 w-full flex flex-col items-center justify-center py-8 px-4 selection:bg-indigo-500/30 font-sans overflow-hidden custom-scrollbar">
       
-      {/* 🎨 LIGHT PREMIUM BACKGROUND */}
+      
       <div className="absolute inset-0 z-0 pointer-events-none fixed">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-200/40 to-purple-100/40 blur-[120px]" />
@@ -61,7 +61,7 @@ const PasswordUpdate = () => {
       </div>
 
       <div className="w-full max-w-md z-10 relative my-auto">
-        {/* Header */}
+        
         <div className="mb-8 text-center">
           <div className="w-14 h-14 mx-auto mb-5 rounded-2xl bg-gradient-to-b from-indigo-50 to-white flex items-center justify-center border border-indigo-100 shadow-sm ring-1 ring-black/5">
             <svg className="w-6 h-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
@@ -72,7 +72,7 @@ const PasswordUpdate = () => {
           </p>
         </div>
 
-        {/* Main Card */}
+        
         <div className="bg-white/70 border border-slate-200/80 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] overflow-hidden backdrop-blur-2xl ring-1 ring-slate-900/5">
           <div className="p-8 sm:p-10">
             <div className="space-y-6">

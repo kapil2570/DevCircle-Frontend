@@ -78,7 +78,7 @@ const ConnectionsandRequests = () => {
   return (
     <div className="relative flex-1 w-full h-full flex flex-col items-center px-4 py-6 md:py-10 font-sans selection:bg-indigo-500/30 overflow-hidden">
       
-      {/* 🎨 LIGHT PREMIUM BACKGROUND */}
+      
       <div className="absolute inset-0 z-0 pointer-events-none fixed">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-200/40 to-purple-100/40 blur-[120px]" />
@@ -87,12 +87,12 @@ const ConnectionsandRequests = () => {
 
       {showProfileModal && <ProfileModal user={selectedUser} onClose={closeProfile} />}
       
-      {/* FIXED: Uses flex-1 and min-h-0 to allow internal scrolling of the lists */}
+      
       <div className="w-full max-w-4xl z-10 relative flex flex-col flex-1 min-h-0">
-        {/* Header Toggle Section */}
+        
         <div className="flex flex-col sm:flex-row items-center justify-between gap-5 mb-8 bg-white/70 p-4 sm:p-5 rounded-[2rem] border border-slate-200/80 backdrop-blur-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] ring-1 ring-slate-900/5 shrink-0">
           
-          {/* Segmented Control */}
+          
           <div className="flex p-1.5 bg-slate-100/80 rounded-2xl border border-slate-200/60 shadow-inner w-full sm:w-auto">
             <button
               className={`flex-1 sm:flex-none px-8 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition-all duration-300 cursor-pointer ${
@@ -125,7 +125,7 @@ const ConnectionsandRequests = () => {
           </button>
         </div>
 
-        {/* Tab Content */}
+        
         <div className="flex-1 min-h-0 flex flex-col transition-all duration-500">
           {activeTab === "requests" && (
             <Requests requests={requests} reviewRequest={reviewRequest} openProfile={openProfile} />
@@ -136,7 +136,7 @@ const ConnectionsandRequests = () => {
         </div>
       </div>
 
-      {/* FIXED TOAST VISIBILITY: explicitly set to top-24 to drop below the fixed Navbar */}
+      
       {(isErrorOccurred || successMessage) && (
         <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[100] pointer-events-none w-full max-w-sm px-4">
           <div className={`alert rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] px-6 py-4 flex items-center gap-3 ring-1 backdrop-blur-xl ${

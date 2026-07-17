@@ -50,11 +50,11 @@ const FeedCards = ({
           isFlipped ? "rotate-y-180" : ""
         }`}
       >
-        {/* FRONT SIDE */}
+        
         <div className="absolute inset-0 backface-hidden z-20">
           <div className="h-full flex flex-col rounded-[2.5rem] border border-slate-200/60 bg-white/90 backdrop-blur-xl overflow-hidden shadow-[0_40px_80px_-20px_rgba(15,23,42,0.15)] ring-1 ring-slate-900/5">
             
-            {/* Image Showcase */}
+            
             <div className="relative h-[48%] w-full bg-gradient-to-br from-slate-100 to-slate-200 overflow-hidden group">
               <img
                 src={user?.photoUrl}
@@ -67,7 +67,7 @@ const FeedCards = ({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent pointer-events-none" />
               
-              {/* Floating Skills */}
+              
               <div className="absolute bottom-4 left-6 right-6 flex flex-wrap gap-2 z-10">
                 {user?.skills?.slice(0, 3).map(skill => (
                   <span key={skill} className="px-3 py-1.5 text-[10px] font-black rounded-xl bg-white/80 text-slate-800 border border-white/60 backdrop-blur-md uppercase tracking-widest shadow-sm">
@@ -77,7 +77,7 @@ const FeedCards = ({
               </div>
             </div>
 
-            {/* Profile Info */}
+            
             <div className="px-8 py-7 flex flex-col grow bg-white relative z-10">
               <div className="flex justify-between items-start gap-4">
                 <div className="min-w-0">
@@ -102,7 +102,7 @@ const FeedCards = ({
                 "{user?.about || "Looking for professional collaborations and networking inside the developer community."}"
               </p>
 
-              {/* Action Buttons */}
+              
               <div className="mt-auto flex gap-4 pt-6">
                 <button
                   disabled={!!actionTaken}
@@ -146,11 +146,11 @@ const FeedCards = ({
           </div>
         </div>
 
-        {/* BACK SIDE */}
+        
         <div className="absolute inset-0 backface-hidden rotate-y-180 z-10">
           <div className="h-full rounded-[2.5rem] border border-slate-200/60 bg-white/95 backdrop-blur-xl p-8 flex flex-col shadow-[0_40px_80px_-20px_rgba(15,23,42,0.15)] ring-1 ring-slate-900/5 overflow-hidden relative">
             
-            {/* Subtle internal grid for back card */}
+            
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none z-0"></div>
 
             <button 

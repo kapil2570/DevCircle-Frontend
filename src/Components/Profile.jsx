@@ -119,30 +119,30 @@ const Profile = () => {
   return (
     <div className="relative flex-1 w-full h-full flex flex-col items-center py-4 sm:py-6 px-4 selection:bg-indigo-500/30 font-sans overflow-hidden">
       
-      {/* 🎨 LIGHT PREMIUM BACKGROUND */}
+      
       <div className="absolute inset-0 z-0 pointer-events-none fixed">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-200/40 to-purple-100/40 blur-[120px]" />
         <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-blue-200/40 to-cyan-100/40 blur-[120px]" />
       </div>
 
-      {/* FIXED: Container uses flex-1 min-h-0 to allow proper internal shrinking */}
+      
       <div className="w-full max-w-4xl z-10 relative flex flex-col flex-1 min-h-0">
         
-        {/* Header - shrink-0 keeps it from squishing */}
+        
         <div className="mb-4 sm:mb-6 text-center shrink-0">
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Profile Settings</h2>
           <p className="text-slate-400 text-[10px] uppercase tracking-[0.3em] font-bold mt-1.5">Professional Identity</p>
         </div>
 
-        {/* Main Card - Uses flex-1 and min-h-0 to stretch to bottom */}
+        
         <div className="bg-white/70 border border-slate-200/80 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] flex flex-col flex-1 min-h-0 overflow-hidden backdrop-blur-2xl ring-1 ring-slate-900/5">
           
-          {/* FIXED: This area now handles all the scrolling natively */}
+          
           <div className="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8 lg:p-10">
             
             <div className="flex flex-col sm:flex-row gap-8 items-center sm:items-start mb-10">
-              {/* Avatar Section */}
+              
               <div className="relative group w-32 h-32 shrink-0 cursor-pointer">
                 <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 opacity-0 group-hover:opacity-20 transition-opacity duration-500 blur-md"></div>
                 <img
@@ -158,7 +158,7 @@ const Profile = () => {
                 </label>
               </div>
 
-              {/* Name & Basic Info Grid */}
+              
               <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 gap-5 w-full">
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-slate-700 uppercase tracking-widest ml-1">First Name</label>

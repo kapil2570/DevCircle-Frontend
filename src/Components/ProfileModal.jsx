@@ -10,12 +10,12 @@ const ProfileModal = ({ user, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 font-sans selection:bg-indigo-500/30">
-      {/* Premium Dark Backdrop */}
+      
       <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
       <div className="relative z-10 w-full max-w-[420px] h-[600px] perspective" onClick={(e) => e.stopPropagation()}>
         
-        {/* Close Interaction */}
+        
         <button
           onClick={onClose}
           className="absolute -top-14 right-0 sm:-right-14 text-white/70 hover:text-white transition-all duration-300 hover:rotate-90 cursor-pointer drop-shadow-md"
@@ -25,7 +25,7 @@ const ProfileModal = ({ user, onClose }) => {
 
         <div className={`relative w-full h-full transition-all duration-700 transform-style-3d ${isFlipped ? "rotate-y-180" : ""}`}>
           
-          {/* FRONT SIDE */}
+          
           <div className="absolute inset-0 backface-hidden z-20">
             <div className="h-full flex flex-col rounded-[2.5rem] border border-slate-200/80 bg-white overflow-hidden shadow-[0_20px_60px_-15px_rgba(15,23,42,0.15)] ring-1 ring-slate-900/5">
               
@@ -59,11 +59,11 @@ const ProfileModal = ({ user, onClose }) => {
             </div>
           </div>
 
-          {/* BACK SIDE */}
+          
           <div className="absolute inset-0 backface-hidden rotate-y-180 z-10">
             <div className="h-full rounded-[2.5rem] border border-slate-200/80 bg-white p-8 flex flex-col shadow-[0_20px_60px_-15px_rgba(15,23,42,0.15)] ring-1 ring-slate-900/5 overflow-hidden relative">
               
-              {/* Subtle internal grid for back card */}
+              
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none z-0"></div>
 
               <button 

@@ -54,9 +54,10 @@ const ReportPage = () => {
   }
 
   const score = report.overallScore || 0;
+  const percentageScore = report.questions.length === 0 ? 0 : (score * 100) / (report.questions.length * 10);
   const radius = 45;
   const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (score / 100) * circumference;
+  const strokeDashoffset = circumference - (percentageScore / 100) * circumference;
 
   return (
     <div className="relative flex-1 w-full h-full flex flex-col items-center justify-center p-4 sm:p-8 font-sans selection:bg-indigo-500/30 overflow-hidden">
@@ -99,11 +100,11 @@ const ReportPage = () => {
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
                 strokeLinecap="round"
-                className={`${score >= 80 ? 'text-emerald-500' : score >= 60 ? 'text-amber-500' : 'text-rose-500'} transition-all duration-1000 ease-out`} 
+                className={`${percentageScore >= 80 ? 'text-emerald-500' : percentageScore >= 60 ? 'text-amber-500' : 'text-rose-500'} transition-all duration-1000 ease-out`} 
               />
             </svg>
             <div className="absolute flex flex-col items-center justify-center">
-              <span className="text-3xl font-black text-slate-900 tracking-tighter leading-none">{score}</span>
+              <span className="text-xxl font-black text-slate-900 tracking-tighter leading-none">{score} / {report.questions.length * 10}</span>
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Score</span>
             </div>
           </div>

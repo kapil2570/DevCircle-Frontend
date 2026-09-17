@@ -112,7 +112,7 @@ const Dashboard = () => {
             {[
               {
                 label: "Average Score",
-                value: metrics?.avgScore,
+                value: metrics?.avgScore + "%",
                 icon: "M13 10V3L4 14h7v7l9-11h-7z",
                 color: "indigo",
               },
@@ -124,7 +124,7 @@ const Dashboard = () => {
               },
               {
                 label: "Highest Score",
-                value: metrics?.highestScore,
+                value: metrics?.highestScore + "%",
                 icon: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z",
                 color: "amber",
               },
@@ -188,7 +188,7 @@ const Dashboard = () => {
                     >
                       <div
                         className="w-full max-w-[3rem] rounded-t-md bg-indigo-100 group-hover:bg-indigo-400 transition-colors relative"
-                        style={{ height: `${score * 10}%` }}
+                        style={{ height: `${score}%` }}
                       >
                         <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow-md pointer-events-none">
                           {score}
@@ -236,7 +236,7 @@ const Dashboard = () => {
                         {assessment.status === "submitted" ? (
                           <div className="flex items-center gap-2">
                             <span className="text-lg font-black text-slate-900">
-                              {assessment.overallScore}
+                              {assessment.overallScore} / {assessment.questions.length * 10}
                             </span>
                             <span className="text-[9px] font-bold text-slate-400 uppercase">
                               Score
